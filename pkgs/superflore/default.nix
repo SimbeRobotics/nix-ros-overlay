@@ -8,12 +8,12 @@ buildPythonPackage rec {
   version = "0.3.3-unstable-2026-05-05";
 
   src = fetchFromGitHub {
-    owner = "wentasah";
+    owner = "mikepurvis";
     repo = "superflore";
-    # ref = "refs/heads/nixos";
-    rev = "f93f73c37f07d9709a276df83c16a8926d5e11d0";
-    hash = "sha256-ODiccSfyQ1476ip9T/LT3whji6ywNuQYOJAB9aEFHAQ=";
-    # date = "2026-10-03T19:48:35+02:00";
+    # ref = "refs/heads/simbe-devel";
+    rev = "01869ea61e06555f190c855f16764e87346cca75";
+    hash = "sha256-FledhJdYxplq6lJSL+5TsXa+qzmQdV6qxeu8f/ueEYU=";
+    # date = "2026-12-02T17:26:19-05:00";
   };
 
   pyproject = true;
