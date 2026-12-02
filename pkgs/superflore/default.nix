@@ -8,7 +8,7 @@ buildPythonPackage rec {
   version = "0.3.3-unstable-2026-05-05";
 
   src = fetchFromGitHub {
-    owner = "mikepurvis";
+    owner = "SimbeRobotics";
     repo = "superflore";
     # ref = "refs/heads/simbe-devel";
     rev = "01869ea61e06555f190c855f16764e87346cca75";
