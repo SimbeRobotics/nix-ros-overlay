@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ _unresolved_rustc ament-cmake cargo cmake ];
-  propagatedBuildInputs = [ builtin-interfaces example-interfaces rcl rcl-action rcl-interfaces rcl-yaml-param-parser rcutils rmw rmw-implementation ros-environment rosgraph-msgs rosidl-runtime-c test-msgs unique-identifier-msgs ];
+  buildInputs = [ _unresolved_rustc ament-cmake builtin-interfaces cargo cmake example-interfaces rcl rcl-action rcl-interfaces rcl-yaml-param-parser rcutils rmw rmw-implementation ros-environment rosgraph-msgs rosidl-runtime-c test-msgs unique-identifier-msgs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ builtin-interfaces example-interfaces rcl rcl-action rcl-interfaces rcl-yaml-param-parser rcutils rmw rmw-implementation ros-environment rosgraph-msgs rosidl-runtime-c test-msgs unique-identifier-msgs ];
+  rosExecDepends = [ builtin-interfaces example-interfaces rcl rcl-action rcl-interfaces rcl-yaml-param-parser rcutils rmw rmw-implementation ros-environment rosgraph-msgs rosidl-runtime-c test-msgs unique-identifier-msgs ];
 
   meta = {
     description = "Streams ROS 2 data into ReductStore.";

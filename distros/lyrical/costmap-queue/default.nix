@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav2-common ];
+  buildInputs = [ ament-cmake backward-ros nav2-common nav2-costmap-2d ];
   checkInputs = [ ament-cmake-gtest ament-cmake-ros ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ backward-ros nav2-costmap-2d ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ backward-ros nav2-costmap-2d ];
+  rosExecDepends = [ backward-ros nav2-costmap-2d ];
 
   meta = {
     description = "The costmap_queue package";

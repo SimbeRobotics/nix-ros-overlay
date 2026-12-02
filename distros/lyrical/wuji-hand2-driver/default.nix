@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake rclcpp sensor-msgs std-msgs std-srvs wuji-msgs wuji-sdk-vendor ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common python3Packages.pytest ];
-  propagatedBuildInputs = [ nlohmann_json rclcpp sensor-msgs std-msgs std-srvs wuji-msgs wuji-sdk-vendor ];
+  propagatedBuildInputs = [ nlohmann_json ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ rclcpp sensor-msgs std-msgs std-srvs wuji-msgs wuji-sdk-vendor ];
+  rosExecDepends = [ rclcpp sensor-msgs std-msgs std-srvs wuji-msgs wuji-sdk-vendor ];
 
   meta = {
     description = "ROS 2 driver for Wuji Hand 2.";

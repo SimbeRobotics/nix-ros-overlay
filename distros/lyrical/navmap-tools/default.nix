@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python ];
+  buildInputs = [ ament-cmake ament-cmake-python navmap-core navmap-ros navmap-ros-interfaces pcl-conversions rclcpp ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-copyright ament-flake8 ament-lint-auto ament-lint-common ament-pep257 ament-xmllint python3Packages.pytest ];
-  propagatedBuildInputs = [ ament-index-python nav-msgs navmap-core navmap-ros navmap-ros-interfaces pcl-conversions python3Packages.numpy python3Packages.pillow python3Packages.platformdirs python3Packages.pyproj python3Packages.requests rclcpp rclpy sensor-msgs sensor-msgs-py tf2-ros-py ];
+  propagatedBuildInputs = [ python3Packages.numpy python3Packages.pillow python3Packages.platformdirs python3Packages.pyproj python3Packages.requests ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
+  rosBuildExportDepends = [ navmap-core navmap-ros navmap-ros-interfaces pcl-conversions rclcpp ];
+  rosExecDepends = [ ament-index-python nav-msgs navmap-core navmap-ros navmap-ros-interfaces pcl-conversions rclcpp rclpy sensor-msgs sensor-msgs-py tf2-ros-py ];
 
   meta = {
     description = "Tools and utilities for building and testing NavMaps: a GIS-to-NavMap/Gazebo

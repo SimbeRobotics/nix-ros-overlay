@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen ];
-  propagatedBuildInputs = [ mola-common mola-kernel mrpt-maps mrpt-math ];
+  buildInputs = [ cmake eigen mola-common mola-kernel mrpt-maps mrpt-math ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-kernel mrpt-maps mrpt-math ];
+  rosExecDepends = [ mola-common mola-kernel mrpt-maps mrpt-math ];
 
   meta = {
     description = "Offline RawDataSource from Kitti odometry/SLAM datasets";

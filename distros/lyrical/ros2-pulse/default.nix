@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake diagnostic-msgs rclcpp rosgraph-monitor-msgs statistics-msgs ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest lttng-tools rcl rclpy ros2run std-msgs ];
-  propagatedBuildInputs = [ diagnostic-msgs rclcpp rosgraph-monitor-msgs statistics-msgs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ diagnostic-msgs rclcpp rosgraph-monitor-msgs statistics-msgs ];
+  rosExecDepends = [ diagnostic-msgs rclcpp rosgraph-monitor-msgs statistics-msgs ];
 
   meta = {
     description = "Near-zero-overhead ROS 2 probe for per-topic message frequency and active-node liveness,

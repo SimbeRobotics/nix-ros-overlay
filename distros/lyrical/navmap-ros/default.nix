@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake geometry-msgs nav-msgs navmap-core navmap-ros-interfaces pcl-conversions rclcpp sensor-msgs std-msgs std-srvs ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ];
-  propagatedBuildInputs = [ eigen geometry-msgs nav-msgs navmap-core navmap-ros-interfaces pcl pcl-conversions rclcpp sensor-msgs std-msgs std-srvs zlib ];
+  propagatedBuildInputs = [ eigen pcl zlib ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ geometry-msgs nav-msgs navmap-core navmap-ros-interfaces pcl-conversions rclcpp sensor-msgs std-msgs std-srvs ];
+  rosExecDepends = [ geometry-msgs nav-msgs navmap-core navmap-ros-interfaces pcl-conversions rclcpp sensor-msgs std-msgs std-srvs ];
 
   meta = {
     description = "Conversions between navmap_core and ROS messages";

@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
-  propagatedBuildInputs = [ behaviortree-cpp nlohmann_json pugixml rclcpp std-msgs ];
+  buildInputs = [ ament-cmake behaviortree-cpp rclcpp std-msgs ];
+  propagatedBuildInputs = [ nlohmann_json pugixml ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ behaviortree-cpp rclcpp std-msgs ];
+  rosExecDepends = [ behaviortree-cpp rclcpp std-msgs ];
 
   meta = {
     description = "BTick - Lightweight client library for ROS 2 BehaviorTree observation and Nav2 logging";

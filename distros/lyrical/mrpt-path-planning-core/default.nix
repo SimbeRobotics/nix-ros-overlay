@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
+  buildInputs = [ cmake mrpt-containers mrpt-graphs mrpt-maps mrpt-nav ];
   checkInputs = [ gtest ];
-  propagatedBuildInputs = [ mrpt-containers mrpt-graphs mrpt-maps mrpt-nav ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mrpt-containers mrpt-graphs mrpt-maps mrpt-nav ];
+  rosExecDepends = [ mrpt-containers mrpt-graphs mrpt-maps mrpt-nav ];
 
   meta = {
     description = "Path planning and navigation algorithms for robots/vehicles moving on planar environments. This library builds upon mrpt-nav and the theory behind PTGs to generate libraries of \"motion primitives\" for vehicles with arbitrary shape and realistic kinematics and dynamics. Headless: no GUI/display dependency. See mrpt_path_planning_apps for the CLI/GUI applications.";

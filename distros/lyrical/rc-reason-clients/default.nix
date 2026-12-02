@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_python";
-  buildInputs = [ python3Packages.grpcio-tools ];
+  buildInputs = [ geometry-msgs python3Packages.grpcio-tools rc-reason-msgs rclpy ros2pkg tf2-msgs visualization-msgs ];
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 python3Packages.pytest ];
-  propagatedBuildInputs = [ geometry-msgs python3Packages.grpcio python3Packages.protobuf python3Packages.requests rc-reason-msgs rclpy ros2pkg tf2-msgs visualization-msgs ];
+  propagatedBuildInputs = [ python3Packages.grpcio python3Packages.protobuf python3Packages.requests ];
+  rosBuildExportDepends = [ geometry-msgs rc-reason-msgs rclpy ros2pkg tf2-msgs visualization-msgs ];
+  rosExecDepends = [ geometry-msgs rc-reason-msgs rclpy ros2pkg tf2-msgs visualization-msgs ];
 
   meta = {
     description = "Clients for interfacing with Roboception reason modules on rc_visard and rc_cube.";

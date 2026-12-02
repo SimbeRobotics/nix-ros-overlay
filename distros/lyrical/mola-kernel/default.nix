@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen ];
-  propagatedBuildInputs = [ mola-common mola-yaml mrpt-maps mrpt-obs mrpt-topography ];
+  buildInputs = [ cmake eigen mola-common mola-yaml mrpt-maps mrpt-obs mrpt-topography ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-yaml mrpt-maps mrpt-obs mrpt-topography ];
+  rosExecDepends = [ mola-common mola-yaml mrpt-maps mrpt-obs mrpt-topography ];
 
   meta = {
     description = "Fundamental C++ virtual interfaces and data types for the rest of MOLA modules";

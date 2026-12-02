@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake rclcpp sensor-msgs std-msgs wuji-msgs wuji-sdk-vendor ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ rclcpp sensor-msgs std-msgs wuji-msgs wuji-sdk-vendor ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ rclcpp sensor-msgs std-msgs wuji-msgs wuji-sdk-vendor ];
+  rosExecDepends = [ rclcpp sensor-msgs std-msgs wuji-msgs wuji-sdk-vendor ];
 
   meta = {
     description = "ROS 2 driver for Wuji Glove.";

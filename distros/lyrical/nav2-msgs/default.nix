@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav2-common rosidl-default-generators ];
-  propagatedBuildInputs = [ backward-ros builtin-interfaces geographic-msgs geometry-msgs nav-msgs rclcpp rosidl-default-runtime std-msgs unique-identifier-msgs ];
+  buildInputs = [ ament-cmake backward-ros builtin-interfaces geographic-msgs geometry-msgs nav-msgs nav2-common rclcpp rosidl-default-generators std-msgs unique-identifier-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
+  rosBuildExportDepends = [ backward-ros builtin-interfaces geographic-msgs geometry-msgs nav-msgs rclcpp std-msgs unique-identifier-msgs ];
+  rosExecDepends = [ backward-ros builtin-interfaces geographic-msgs geometry-msgs nav-msgs rclcpp rosidl-default-runtime std-msgs unique-identifier-msgs ];
 
   meta = {
     description = "Messages and service files for the Nav2 stack";

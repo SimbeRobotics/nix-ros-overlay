@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
-  propagatedBuildInputs = [ cli11 gtsam mola-common mola-gtsam-factors mola-yaml mp2p-icp mrpt-maps mrpt-poses ];
+  buildInputs = [ cmake gtsam mola-common mola-gtsam-factors mola-yaml mp2p-icp mrpt-maps mrpt-poses ];
+  propagatedBuildInputs = [ cli11 ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ gtsam mola-common mola-gtsam-factors mola-yaml mp2p-icp mrpt-maps mrpt-poses ];
+  rosExecDepends = [ gtsam mola-common mola-gtsam-factors mola-yaml mp2p-icp mrpt-maps mrpt-poses ];
 
   meta = {
     description = "C++ library for georeferencing key-frame maps (simplemaps) and related CLI tools";

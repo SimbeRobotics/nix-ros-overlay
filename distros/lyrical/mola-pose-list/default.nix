@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
-  propagatedBuildInputs = [ mola-common mrpt-maps mrpt-poses ];
+  buildInputs = [ cmake mola-common mrpt-maps mrpt-poses ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mrpt-maps mrpt-poses ];
+  rosExecDepends = [ mola-common mrpt-maps mrpt-poses ];
 
   meta = {
     description = "C++ library for searchable pose lists";

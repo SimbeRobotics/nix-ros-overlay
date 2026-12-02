@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake ament-index-cpp plansys2-core pluginlib rclcpp ];
   checkInputs = [ ament-cmake-gtest ament-cmake-ros ament-lint-auto ament-lint-common kairos ];
-  propagatedBuildInputs = [ ament-index-cpp plansys2-core pluginlib popf rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ ament-index-cpp plansys2-core pluginlib rclcpp ];
+  rosExecDepends = [ ament-index-cpp plansys2-core pluginlib popf rclcpp ];
 
   meta = {
     description = "PlanSys2 plan solver plugin that runs the POPF temporal planner";

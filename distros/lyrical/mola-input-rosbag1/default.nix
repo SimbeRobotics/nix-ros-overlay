@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
-  propagatedBuildInputs = [ boost bzip2 cli11 geometry-msgs lz4 mola-common mola-kernel mrpt-maps mrpt-obs tf2 tf2-geometry-msgs tf2-ros ];
+  buildInputs = [ cmake geometry-msgs mola-common mola-kernel mrpt-maps mrpt-obs tf2 tf2-geometry-msgs tf2-ros ];
+  propagatedBuildInputs = [ boost bzip2 cli11 lz4 ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ geometry-msgs mola-common mola-kernel mrpt-maps mrpt-obs tf2 tf2-geometry-msgs tf2-ros ];
+  rosExecDepends = [ geometry-msgs mola-common mola-kernel mrpt-maps mrpt-obs tf2 tf2-geometry-msgs tf2-ros ];
 
   meta = {
     description = "MOLA DataSource from ROS1 bag files that does not need a ROS1 installation";

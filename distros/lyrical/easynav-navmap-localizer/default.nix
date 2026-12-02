@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common rclcpp-lifecycle std-srvs ];
-  propagatedBuildInputs = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors eigen geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pcl pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
+  propagatedBuildInputs = [ eigen pcl ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
+  rosExecDepends = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
 
   meta = {
     description = "Easy Navigation: nAVmAP Localizer package.";

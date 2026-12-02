@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
-  propagatedBuildInputs = [ mola-kernel mrpt-hwdrivers mrpt-obs ];
+  buildInputs = [ cmake mola-kernel mrpt-hwdrivers mrpt-obs ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-kernel mrpt-hwdrivers mrpt-obs ];
+  rosExecDepends = [ mola-kernel mrpt-hwdrivers mrpt-obs ];
 
   meta = {
     description = "RawDataSource from live or offline video sources";

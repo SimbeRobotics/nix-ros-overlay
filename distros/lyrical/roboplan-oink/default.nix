@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
+  buildInputs = [ ament-cmake ament-cmake-python proxsuite python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common roboplan-core ];
   checkInputs = [ ament-cmake-gmock gtest roboplan-example-models ];
-  propagatedBuildInputs = [ cereal proxsuite roboplan-common roboplan-core ];
+  propagatedBuildInputs = [ cereal ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
+  rosBuildExportDepends = [ proxsuite roboplan-common roboplan-core ];
+  rosExecDepends = [ proxsuite roboplan-common roboplan-core ];
 
   meta = {
     description = "OInK - Optimal Inverse Kinematics solver for RoboPlan.";

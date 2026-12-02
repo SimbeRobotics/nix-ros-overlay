@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ mrpt-kinematics mrpt-maps mrpt-viz ];
+  buildInputs = [ cmake eigen mrpt-kinematics mrpt-maps mrpt-viz python3 python3Packages.pybind11 ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mrpt-kinematics mrpt-maps mrpt-viz ];
+  rosExecDepends = [ mrpt-kinematics mrpt-maps mrpt-viz ];
 
   meta = {
     description = "The MRPT C++ library mrpt_nav";

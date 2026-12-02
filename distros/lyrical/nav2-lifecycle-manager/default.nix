@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav2-common ];
+  buildInputs = [ ament-cmake backward-ros bondcpp diagnostic-updater lifecycle-msgs nav2-common nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-components std-srvs ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-cmake-ros ament-lint-auto ament-lint-common rclcpp-lifecycle ];
-  propagatedBuildInputs = [ backward-ros bondcpp diagnostic-updater lifecycle-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-components std-srvs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ backward-ros bondcpp diagnostic-updater lifecycle-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-components std-srvs ];
+  rosExecDepends = [ backward-ros bondcpp diagnostic-updater lifecycle-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-components std-srvs ];
 
   meta = {
     description = "A controller/manager for the lifecycle nodes of the Navigation 2 system";

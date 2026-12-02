@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ros-environment ];
-  propagatedBuildInputs = [ cli11 glfw3 mola-common mp2p-icp-core mrpt-gui mrpt-imgui mrpt-imgui-vendor mrpt-opengl ];
+  buildInputs = [ cmake mola-common mp2p-icp-core mrpt-gui mrpt-imgui mrpt-imgui-vendor mrpt-opengl ros-environment ];
+  propagatedBuildInputs = [ cli11 glfw3 ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mp2p-icp-core mrpt-gui mrpt-imgui mrpt-imgui-vendor mrpt-opengl ];
+  rosExecDepends = [ mola-common mp2p-icp-core mrpt-gui mrpt-imgui mrpt-imgui-vendor mrpt-opengl ];
 
   meta = {
     description = "GUI applications for mp2p_icp: mm-viewer (interactive *.mm map viewer) and icp-log-viewer (ICP log inspector) and mm-render (off-screen rendering of *.mm maps into images). Kept in a separate package from mp2p_icp_core so headless consumers don't need to pull in mrpt_gui.";

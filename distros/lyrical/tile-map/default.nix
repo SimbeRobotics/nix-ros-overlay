@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rqt-gui-cpp ];
+  buildInputs = [ ament-cmake mapviz pluginlib rclcpp rqt-gui-cpp swri-math-util swri-transform-util tf2 ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ jsoncpp mapviz pluginlib qt5or6.qtbase rclcpp swri-math-util swri-transform-util tf2 yaml-cpp ];
+  propagatedBuildInputs = [ jsoncpp qt5or6.qtbase yaml-cpp ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ mapviz pluginlib rclcpp swri-math-util swri-transform-util tf2 ];
+  rosExecDepends = [ mapviz pluginlib rclcpp swri-math-util swri-transform-util tf2 ];
 
   meta = {
     description = "Tile map provides a slippy map style interface for visualizing

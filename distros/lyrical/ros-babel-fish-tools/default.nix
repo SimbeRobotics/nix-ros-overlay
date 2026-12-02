@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake rclcpp ros-babel-fish yaml-cpp-vendor ];
   checkInputs = [ ament-cmake-gtest example-interfaces geometry-msgs ros-babel-fish-test-msgs std-msgs ];
-  propagatedBuildInputs = [ lz4 rclcpp ros-babel-fish yaml-cpp-vendor zstd ];
+  propagatedBuildInputs = [ lz4 zstd ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ rclcpp ros-babel-fish yaml-cpp-vendor ];
+  rosExecDepends = [ rclcpp ros-babel-fish yaml-cpp-vendor ];
 
   meta = {
     description = "Tooling for ROS 2 built on ros_babel_fish.

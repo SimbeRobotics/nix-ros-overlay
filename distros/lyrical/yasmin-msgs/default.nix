@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
-  propagatedBuildInputs = [ action-msgs rosidl-default-generators rosidl-default-runtime ];
+  buildInputs = [ action-msgs ament-cmake rosidl-default-generators ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ action-msgs rosidl-default-generators ];
+  rosExecDepends = [ action-msgs rosidl-default-generators rosidl-default-runtime ];
 
   meta = {
     description = "Msgs of (Yet Another State MachINe)";

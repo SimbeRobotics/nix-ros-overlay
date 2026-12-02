@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ros2-control-cmake ];
+  buildInputs = [ ament-cmake angles control-msgs hardware-interface rclcpp realtime-tools ros2-control-cmake sensor-msgs ];
   checkInputs = [ ament-cmake-gmock ros2-control-test-assets ];
-  propagatedBuildInputs = [ angles control-msgs hardware-interface rclcpp realtime-tools sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ angles control-msgs hardware-interface rclcpp realtime-tools sensor-msgs ];
+  rosExecDepends = [ angles control-msgs hardware-interface rclcpp realtime-tools sensor-msgs ];
 
   meta = {
     description = "ros2_control hardware interface for JointCommand topic based control";

@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake gz-plugin-vendor gz-sim-vendor lifecycle-msgs mocap4r2-control mocap4r2-interfaces mocap4r2-optitrack-driver rclcpp ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ gz-plugin-vendor gz-sim-vendor launch launch-ros launch-yaml lifecycle-msgs mocap4r2-control mocap4r2-interfaces mocap4r2-optitrack-driver rclcpp ros-gz-bridge ros-gz-sim ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ gz-plugin-vendor gz-sim-vendor lifecycle-msgs mocap4r2-control mocap4r2-interfaces mocap4r2-optitrack-driver rclcpp ];
+  rosExecDepends = [ gz-plugin-vendor gz-sim-vendor launch launch-ros launch-yaml lifecycle-msgs mocap4r2-control mocap4r2-interfaces mocap4r2-optitrack-driver rclcpp ros-gz-bridge ros-gz-sim ];
 
   meta = {
     description = "Gazebo plugin simulating a motion capture room: markers on links, streamed as a MOCAP4ROS2 system or as an OptiTrack Motive server";

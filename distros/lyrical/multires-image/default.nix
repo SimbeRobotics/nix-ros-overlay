@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rqt-gui-cpp ];
+  buildInputs = [ ament-cmake mapviz pluginlib rclcpp rqt-gui-cpp swri-math-util swri-transform-util tf2 ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ gps-msgs mapviz mapviz-interfaces marti-common-msgs pluginlib python3Packages.pyproj python3Packages.pyyaml qt5or6.qtbase rclcpp rclpy swri-math-util swri-transform-util tf2 ];
+  propagatedBuildInputs = [ python3Packages.pyproj python3Packages.pyyaml qt5or6.qtbase ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ mapviz pluginlib rclcpp swri-math-util swri-transform-util tf2 ];
+  rosExecDepends = [ gps-msgs mapviz mapviz-interfaces marti-common-msgs pluginlib rclcpp rclpy swri-math-util swri-transform-util tf2 ];
 
   meta = {
     description = "multires_image";

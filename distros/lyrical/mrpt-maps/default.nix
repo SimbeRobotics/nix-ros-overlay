@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ lz4 mrpt-graphs mrpt-obs octomap zstd ];
+  buildInputs = [ cmake eigen mrpt-graphs mrpt-obs python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ lz4 octomap zstd ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mrpt-graphs mrpt-obs ];
+  rosExecDepends = [ mrpt-graphs mrpt-obs ];
 
   meta = {
     description = "The MRPT C++ library mrpt_maps";

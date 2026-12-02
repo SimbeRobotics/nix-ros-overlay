@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake ament-cmake-ros-core dynmsg rcl rcl-action rmw yaml-cpp-vendor ];
   checkInputs = [ ament-lint-auto ament-lint-common dynmsg-msgs example-interfaces geometry-msgs std-msgs test-msgs ];
-  propagatedBuildInputs = [ ament-cmake-ros-core dynmsg rcl rcl-action rmw yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ament-cmake-ros-core ];
+  rosBuildExportDepends = [ ament-cmake-ros-core dynmsg rcl rcl-action rmw yaml-cpp-vendor ];
+  rosExecDepends = [ dynmsg rcl rcl-action rmw yaml-cpp-vendor ];
 
   meta = {
     description = "Demo of dynamic message type loading";

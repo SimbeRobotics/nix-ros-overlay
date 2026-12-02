@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav2-common ];
+  buildInputs = [ ament-cmake backward-ros behaviortree-cpp geometry-msgs nav2-behavior-tree nav2-common nav2-msgs nav2-ros-common rclcpp rclcpp-action ];
   checkInputs = [ ament-cmake-ros ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ backward-ros behaviortree-cpp geometry-msgs nav2-behavior-tree nav2-msgs nav2-ros-common rclcpp rclcpp-action ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ backward-ros behaviortree-cpp geometry-msgs nav2-behavior-tree nav2-msgs nav2-ros-common rclcpp rclcpp-action ];
+  rosExecDepends = [ backward-ros behaviortree-cpp geometry-msgs nav2-behavior-tree nav2-msgs nav2-ros-common rclcpp rclcpp-action ];
 
   meta = {
     description = "A set of BT nodes and XMLs for docking";

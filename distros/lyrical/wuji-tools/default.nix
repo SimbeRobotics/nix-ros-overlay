@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake wuji-sdk-vendor ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ wuji-sdk-vendor ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ wuji-sdk-vendor ];
+  rosExecDepends = [ wuji-sdk-vendor ];
 
   meta = {
     description = "Command-line tools for Wuji devices.";

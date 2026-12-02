@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake eigen nav2-common ];
+  buildInputs = [ ament-cmake backward-ros eigen geometry-msgs launch-ros lifecycle-msgs nav-msgs nav2-common nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-lifecycle tf2 tf2-ros yaml-cpp-vendor ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-cmake-ros ament-lint-auto ament-lint-common launch launch-testing ];
-  propagatedBuildInputs = [ backward-ros geometry-msgs graphicsmagick launch-ros lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-lifecycle tf2 tf2-ros util-linux yaml-cpp-vendor ];
+  propagatedBuildInputs = [ graphicsmagick util-linux ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ backward-ros geometry-msgs launch-ros lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-lifecycle tf2 tf2-ros yaml-cpp-vendor ];
+  rosExecDepends = [ backward-ros geometry-msgs launch-ros lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common nav2-util rclcpp rclcpp-lifecycle tf2 tf2-ros yaml-cpp-vendor ];
 
   meta = {
     description = "Refactored map server for ROS2 Navigation";

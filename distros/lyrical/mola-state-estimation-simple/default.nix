@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen ];
-  propagatedBuildInputs = [ mola-common mola-imu-preintegration mola-kernel mola-yaml mrpt-obs ];
+  buildInputs = [ cmake eigen mola-common mola-imu-preintegration mola-kernel mola-yaml mrpt-obs ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-imu-preintegration mola-kernel mola-yaml mrpt-obs ];
+  rosExecDepends = [ mola-common mola-imu-preintegration mola-kernel mola-yaml mrpt-obs ];
 
   meta = {
     description = "SE(3) pose and twist path data fusion estimator";

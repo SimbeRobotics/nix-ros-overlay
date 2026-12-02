@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rclcpp rclcpp-lifecycle tf2 visualization-msgs ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common easynav-controller ];
-  propagatedBuildInputs = [ easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pcl pluginlib rclcpp rclcpp-lifecycle tf2 visualization-msgs ];
+  propagatedBuildInputs = [ pcl ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rclcpp rclcpp-lifecycle tf2 visualization-msgs ];
+  rosExecDepends = [ easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rclcpp rclcpp-lifecycle tf2 visualization-msgs ];
 
   meta = {
     description = "Easy Navigation: VFF Controller package.";

@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gtest ament-cmake-xmllint cmake eigen python3 python3Packages.pybind11 ros-environment ];
+  buildInputs = [ ament-cmake ament-cmake-gtest ament-cmake-xmllint cmake eigen mola-common mp2p-icp mrpt-maps mrpt-viz nanoflann-vendor python3 python3Packages.pybind11 ros-environment ];
   checkInputs = [ ament-lint-auto ament-lint-common mola-test-datasets python3Packages.pytest ];
-  propagatedBuildInputs = [ cli11 mola-common mp2p-icp mrpt-maps mrpt-viz nanoflann-vendor onetbb python3Packages.numpy ];
+  propagatedBuildInputs = [ cli11 onetbb python3Packages.numpy ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gtest cmake ];
+  rosBuildExportDepends = [ mola-common mp2p-icp mrpt-maps mrpt-viz nanoflann-vendor ];
+  rosExecDepends = [ mola-common mp2p-icp mrpt-maps mrpt-viz nanoflann-vendor ];
 
   meta = {
     description = "Advanced metric map classes, using the generic `mrpt::maps::CMetricMap` interface, for use in other MOLA odometry and SLAM modules.";

@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
+  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common roboplan-core toppra ];
   checkInputs = [ ament-cmake-gtest roboplan-example-models ];
-  propagatedBuildInputs = [ roboplan-common roboplan-core toppra ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
+  rosBuildExportDepends = [ roboplan-common roboplan-core toppra ];
+  rosExecDepends = [ roboplan-common roboplan-core toppra ];
 
   meta = {
     description = "Time Optimal Path Parameterization based on Reachability Analysis (TOPP-RA) wrapper for RoboPlan.";

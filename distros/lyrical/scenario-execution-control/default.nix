@@ -14,7 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_python";
-  propagatedBuildInputs = [ rclpy scenario-execution scenario-execution-interfaces std-srvs ];
+  buildInputs = [ rclpy ];
+  rosBuildExportDepends = [ rclpy ];
+  rosExecDepends = [ rclpy scenario-execution scenario-execution-interfaces std-srvs ];
 
   meta = {
     description = "Scenario Execution Control";

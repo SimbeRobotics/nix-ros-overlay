@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake nav-msgs navmap-core navmap-ros navmap-ros-interfaces rclcpp ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen launch-ros nav-msgs navmap-core navmap-ros navmap-ros-interfaces navmap-rviz-plugin nlohmann_json rclcpp rviz2 ];
+  propagatedBuildInputs = [ eigen nlohmann_json ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ nav-msgs navmap-core navmap-ros navmap-ros-interfaces rclcpp ];
+  rosExecDepends = [ launch-ros nav-msgs navmap-core navmap-ros navmap-ros-interfaces navmap-rviz-plugin rclcpp rviz2 ];
 
   meta = {
     description = "Examples related to navmap_core y navmap_ros.";

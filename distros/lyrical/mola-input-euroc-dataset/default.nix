@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen ];
-  propagatedBuildInputs = [ mola-common mola-kernel mrpt-math mrpt-obs ];
+  buildInputs = [ cmake eigen mola-common mola-kernel mrpt-math mrpt-obs ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-kernel mrpt-math mrpt-obs ];
+  rosExecDepends = [ mola-common mola-kernel mrpt-math mrpt-obs ];
 
   meta = {
     description = "Offline RawDataSource from EUROC SLAM datasets";

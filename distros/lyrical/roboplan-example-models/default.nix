@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
-  propagatedBuildInputs = [ roboplan-common ];
+  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
+  rosBuildExportDepends = [ roboplan-common ];
+  rosExecDepends = [ roboplan-common ];
 
   meta = {
     description = "Robot descriptions for RoboPlan testing and examples.";

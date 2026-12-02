@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ];
+  buildInputs = [ ament-cmake easynav-common geometry-msgs nav-msgs rclcpp tf2-geometry-msgs ];
   checkInputs = [ ament-cmake-copyright ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ easynav-common geometry-msgs nav-msgs rclcpp tf2-geometry-msgs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ easynav-common geometry-msgs nav-msgs rclcpp tf2-geometry-msgs ];
+  rosExecDepends = [ easynav-common geometry-msgs nav-msgs rclcpp tf2-geometry-msgs ];
 
   meta = {
     description = "Easy Navigation: Simple Common package.";

@@ -14,9 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake doxygen git jrl-cmakemodules ];
-  propagatedBuildInputs = [ ament-cmake boost eigenpy ipopt pinocchio python3 python3Packages.numpy ];
+  buildInputs = [ cmake doxygen eigenpy git jrl-cmakemodules pinocchio ];
+  propagatedBuildInputs = [ boost ipopt python3 python3Packages.numpy ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ eigenpy pinocchio ];
+  rosExecDepends = [ ament-cmake eigenpy pinocchio ];
 
   meta = {
     description = "Crocoddyl optimal control library";

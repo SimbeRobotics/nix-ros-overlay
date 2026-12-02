@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-auto ];
-  propagatedBuildInputs = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-eigen tf2-ros ];
+  buildInputs = [ ament-cmake ament-cmake-auto geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-eigen tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-eigen tf2-ros ];
+  rosExecDepends = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-eigen tf2-ros ];
 
   meta = {
     description = "Bridges for localization messages";

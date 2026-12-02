@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosidl-default-generators ];
+  buildInputs = [ ament-cmake builtin-interfaces diagnostic-msgs rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ builtin-interfaces diagnostic-msgs rosidl-default-runtime ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
+  rosBuildExportDepends = [ builtin-interfaces diagnostic-msgs ];
+  rosExecDepends = [ builtin-interfaces diagnostic-msgs rosidl-default-runtime ];
 
   meta = {
     description = "ROS 2 message and service definitions for ros2_medkit fault management";

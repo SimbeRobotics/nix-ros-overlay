@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python python3 ];
+  buildInputs = [ ament-cmake ament-cmake-python builtin-interfaces geometry-msgs python3 tf2 ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ builtin-interfaces geometry-msgs rclpy rpyutils tf2 ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
+  rosBuildExportDepends = [ builtin-interfaces geometry-msgs tf2 ];
+  rosExecDepends = [ builtin-interfaces geometry-msgs rclpy rpyutils tf2 ];
 
   meta = {
     description = "Python bindings for the tf2 library";

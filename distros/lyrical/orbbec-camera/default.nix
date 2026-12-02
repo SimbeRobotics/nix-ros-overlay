@@ -14,10 +14,12 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pkg-config ];
+  buildInputs = [ ament-cmake ament-index-cpp ament-lint-auto ament-lint-common backward-ros builtin-interfaces camera-info-manager cv-bridge diagnostic-msgs diagnostic-updater geometry-msgs image-publisher image-transport message-filters orbbec-camera-msgs pkg-config pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-components rmw sensor-msgs statistics-msgs std-msgs std-srvs tf2 tf2-msgs tf2-ros tf2-sensor-msgs ];
   checkInputs = [ ament-cmake-gtest ];
-  propagatedBuildInputs = [ ament-index-cpp ament-index-python ament-lint-auto ament-lint-common backward-ros builtin-interfaces camera-info-manager cv-bridge diagnostic-msgs diagnostic-updater eigen geometry-msgs gflags glog image-publisher image-transport launch launch-ros libGL libGLU message-filters nlohmann_json opencv opencv.cxxdev openssl orbbec-camera-msgs pluginlib python3Packages.psutil python3Packages.pyyaml python3Packages.tabulate rcl-interfaces rclcpp rclcpp-action rclcpp-components rclpy rmw sensor-msgs statistics-msgs std-msgs std-srvs tf2 tf2-msgs tf2-ros tf2-sensor-msgs yaml-cpp ];
+  propagatedBuildInputs = [ eigen gflags glog libGL libGLU nlohmann_json opencv opencv.cxxdev openssl python3Packages.psutil python3Packages.pyyaml python3Packages.tabulate yaml-cpp ];
   nativeBuildInputs = [ ament-cmake pkg-config ];
+  rosBuildExportDepends = [ ament-index-cpp ament-lint-auto ament-lint-common backward-ros builtin-interfaces camera-info-manager cv-bridge diagnostic-msgs diagnostic-updater geometry-msgs image-publisher image-transport message-filters orbbec-camera-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-components rmw sensor-msgs statistics-msgs std-msgs std-srvs tf2 tf2-msgs tf2-ros tf2-sensor-msgs ];
+  rosExecDepends = [ ament-index-cpp ament-index-python ament-lint-auto ament-lint-common backward-ros builtin-interfaces camera-info-manager cv-bridge diagnostic-msgs diagnostic-updater geometry-msgs image-publisher image-transport launch launch-ros message-filters orbbec-camera-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-components rclpy rmw sensor-msgs statistics-msgs std-msgs std-srvs tf2 tf2-msgs tf2-ros tf2-sensor-msgs ];
 
   meta = {
     description = "Orbbec Camera package";

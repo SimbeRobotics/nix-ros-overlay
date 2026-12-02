@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosidl-default-generators std-msgs ];
+  buildInputs = [ action-msgs ament-cmake rosidl-default-generators sensor-msgs std-msgs ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ action-msgs rosidl-default-runtime sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ action-msgs sensor-msgs ];
+  rosExecDepends = [ action-msgs rosidl-default-runtime sensor-msgs ];
 
   meta = {
     description = "A package containing orbbec camera messages definitions.";

@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav2-common ];
+  buildInputs = [ ament-cmake angles backward-ros geometry-msgs lifecycle-msgs nav-msgs nav2-common nav2-msgs nav2-ros-common rcl-interfaces rclcpp rclcpp-lifecycle tf2 tf2-geometry-msgs tf2-msgs tf2-ros ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-cmake-ros ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ angles backward-ros geometry-msgs lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common rcl-interfaces rclcpp rclcpp-lifecycle tf2 tf2-geometry-msgs tf2-msgs tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
+  rosBuildExportDepends = [ angles backward-ros geometry-msgs lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common rcl-interfaces rclcpp rclcpp-lifecycle tf2 tf2-geometry-msgs tf2-msgs tf2-ros ];
+  rosExecDepends = [ backward-ros geometry-msgs lifecycle-msgs nav-msgs nav2-msgs nav2-ros-common rcl-interfaces rclcpp rclcpp-lifecycle tf2 tf2-geometry-msgs tf2-msgs tf2-ros ];
 
   meta = {
     description = "Nav2 utilities";

@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
-  propagatedBuildInputs = [ mrpt-path-planning-apps mrpt-path-planning-core ];
+  buildInputs = [ cmake mrpt-path-planning-apps mrpt-path-planning-core ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mrpt-path-planning-apps mrpt-path-planning-core ];
+  rosExecDepends = [ mrpt-path-planning-apps mrpt-path-planning-core ];
 
   meta = {
     description = "Metapackage for mrpt_path_planning: depends on mrpt_path_planning_core (headless path-planning library) and mrpt_path_planning_apps (CLI/GUI applications).";

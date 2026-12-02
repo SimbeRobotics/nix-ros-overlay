@@ -14,10 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ];
+  buildInputs = [ cmake mola-common mola-pose-list mp2p-icp mrpt-maps mrpt-obs ];
   checkInputs = [ mola-test-datasets ];
-  propagatedBuildInputs = [ mola-common mola-pose-list mp2p-icp mrpt-maps mrpt-obs ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-pose-list mp2p-icp mrpt-maps mrpt-obs ];
+  rosExecDepends = [ mola-common mola-pose-list mp2p-icp mrpt-maps mrpt-obs ];
 
   meta = {
     description = "C++ library with algorithms for relocalization, global localization, or pose estimation given a large initial uncertainty";

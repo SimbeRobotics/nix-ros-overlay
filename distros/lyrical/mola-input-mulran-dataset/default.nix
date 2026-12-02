@@ -14,9 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen ];
-  propagatedBuildInputs = [ mola-common mola-kernel mrpt-maps mrpt-math mrpt-poses ];
+  buildInputs = [ cmake eigen mola-common mola-kernel mrpt-maps mrpt-math mrpt-poses ];
   nativeBuildInputs = [ cmake ];
+  rosBuildExportDepends = [ mola-common mola-kernel mrpt-maps mrpt-math mrpt-poses ];
+  rosExecDepends = [ mola-common mola-kernel mrpt-maps mrpt-math mrpt-poses ];
 
   meta = {
     description = "Offline RawDataSource from MulRan datasets";
