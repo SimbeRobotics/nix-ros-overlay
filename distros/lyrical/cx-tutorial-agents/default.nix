@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cx-bringup ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ cx-bringup ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ cx-bringup ];
-  rosExecDepends = [ cx-bringup ];
+  passthru.rosExecDepends = [ cx-bringup ];
 
   meta = {
     description = "Files used in the agent tutorials";

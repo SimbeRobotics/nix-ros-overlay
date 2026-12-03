@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-copyright ament-cmake-lint-cmake ament-cmake-xmllint ament-lint-auto ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ leo-gz-bringup leo-gz-plugins leo-gz-worlds ];
+  passthru.rosExecDepends = [ leo-gz-bringup leo-gz-plugins leo-gz-worlds ];
 
   meta = {
     description = "Metapackage for Leo Rover Gazebo simulation in ROS2";

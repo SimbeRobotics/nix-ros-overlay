@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake cv-bridge gtsam libg2o proj qt-gui-cpp ];
-  propagatedBuildInputs = [ octomap pcl sqlite zlib ];
+  buildInputs = [ cmake proj ];
+  propagatedBuildInputs = [ cv-bridge gtsam libg2o octomap pcl qt-gui-cpp sqlite zlib ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ cv-bridge gtsam libg2o qt-gui-cpp ];
-  rosExecDepends = [ cv-bridge gtsam libg2o qt-gui-cpp ];
+  passthru.rosExecDepends = [ cv-bridge gtsam libg2o qt-gui-cpp ];
 
   meta = {
     description = "RTAB-Map's standalone library. RTAB-Map is a RGB-D SLAM approach with real-time constraints.";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake diagnostic-updater geometry-msgs lifecycle-msgs mocap4r2-interfaces rclcpp rclcpp-components rclcpp-lifecycle tf2-ros ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common diagnostic-msgs ];
+  propagatedBuildInputs = [ diagnostic-updater geometry-msgs lifecycle-msgs mocap4r2-interfaces rclcpp rclcpp-components rclcpp-lifecycle tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ diagnostic-updater geometry-msgs lifecycle-msgs mocap4r2-interfaces rclcpp rclcpp-components rclcpp-lifecycle tf2-ros ];
-  rosExecDepends = [ diagnostic-updater geometry-msgs launch launch-ros launch-yaml lifecycle-msgs mocap4r2-interfaces rclcpp rclcpp-components rclcpp-lifecycle tf2-ros ];
+  passthru.rosExecDepends = [ diagnostic-updater geometry-msgs launch launch-ros launch-yaml lifecycle-msgs mocap4r2-interfaces rclcpp rclcpp-components rclcpp-lifecycle tf2-ros ];
 
   meta = {
     description = "Base node of MOCAP4ROS2 systems: lifecycle, start/stop control, system announcement and diagnostics";

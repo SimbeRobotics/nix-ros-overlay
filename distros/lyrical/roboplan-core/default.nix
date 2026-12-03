@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python pinocchio python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
   checkInputs = [ ament-cmake-gmock ament-cmake-pytest gtest roboplan-example-models ];
-  propagatedBuildInputs = [ eigen tinyxml-2 tl-expected-nixpkgs ];
+  propagatedBuildInputs = [ eigen pinocchio roboplan-common tinyxml-2 tl-expected-nixpkgs yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ pinocchio roboplan-common yaml-cpp-vendor ];
-  rosExecDepends = [ pinocchio roboplan-common yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ pinocchio roboplan-common yaml-cpp-vendor ];
 
   meta = {
     description = "Core types, scene representation, and utilities for RoboPlan.";

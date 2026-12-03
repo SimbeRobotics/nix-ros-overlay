@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nav-msgs rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ nav-msgs rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ nav-msgs rclcpp ];
-  rosExecDepends = [ nav-msgs rclcpp ];
+  passthru.rosExecDepends = [ nav-msgs rclcpp ];
 
   meta = {
     description = "dummy map server node";

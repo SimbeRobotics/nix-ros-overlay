@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gtest ament-cmake-xmllint boost cmake gtsam mola-common mola-gtsam-factors mola-imu-preintegration mola-kernel mrpt-obs mrpt-poses ros-environment ];
+  buildInputs = [ ament-cmake ament-cmake-gtest ament-cmake-xmllint boost cmake ros-environment ];
   checkInputs = [ ament-cmake-pytest geometry-msgs launch-testing launch-testing-ament-cmake launch-testing-ros mola-launcher nav-msgs rclpy sensor-msgs tf2-ros ];
+  propagatedBuildInputs = [ gtsam mola-common mola-gtsam-factors mola-imu-preintegration mola-kernel mrpt-obs mrpt-poses ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gtest cmake ];
-  rosBuildExportDepends = [ gtsam mola-common mola-gtsam-factors mola-imu-preintegration mola-kernel mrpt-obs mrpt-poses ];
-  rosExecDepends = [ gtsam mola-bridge-ros2 mola-common mola-demos mola-gtsam-factors mola-imu-preintegration mola-kernel mola-launcher mrpt-obs mrpt-poses rviz2 tf2-ros ];
+  passthru.rosExecDepends = [ gtsam mola-bridge-ros2 mola-common mola-demos mola-gtsam-factors mola-imu-preintegration mola-kernel mola-launcher mrpt-obs mrpt-poses rviz2 tf2-ros ];
 
   meta = {
     description = "SE(3) pose and twist path data fusion estimator";

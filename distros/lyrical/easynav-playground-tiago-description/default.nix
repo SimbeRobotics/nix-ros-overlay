@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ xacro ];
+  passthru.rosExecDepends = [ xacro ];
 
   meta = {
     description = "TIAGo robot description for the EasyNav playgrounds: URDF, meshes and ros2_control controllers. PAL Robotics' TIAGo, expanded from its Gazebo Harmonic ports.";

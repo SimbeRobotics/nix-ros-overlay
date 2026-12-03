@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-xmllint python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.pyyaml ];
-  rosExecDepends = [ ament-index-python python-qt-binding qt-gui-py-common rclpy rqt-console rqt-gui rqt-gui-py rqt-py-common ];
+  passthru.rosExecDepends = [ ament-index-python python-qt-binding qt-gui-py-common rclpy rqt-console rqt-gui rqt-gui-py rqt-py-common ];
 
   meta = {
     description = "This rqt plugin provides a way to view and edit parameters on nodes.";

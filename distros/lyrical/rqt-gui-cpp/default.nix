@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pluginlib qt-gui-cpp qt5or6.qtbase rclcpp ];
+  buildInputs = [ ament-cmake qt5or6.qtbase ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ pluginlib qt-gui-cpp rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ pluginlib qt-gui-cpp rclcpp ];
-  rosExecDepends = [ pluginlib qt-gui-cpp rclcpp ];
+  passthru.rosExecDepends = [ pluginlib qt-gui-cpp rclcpp ];
 
   meta = {
     description = "rqt_gui_cpp enables GUI plugins to use the C++ client library for ROS.";

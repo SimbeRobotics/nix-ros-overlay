@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rcutils rmw ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gmock ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rcutils rmw ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rcutils rmw ];
-  rosExecDepends = [ rcutils rmw ];
+  passthru.rosExecDepends = [ rcutils rmw ];
 
   meta = {
     description = "Define a common rmw secutiry utils";

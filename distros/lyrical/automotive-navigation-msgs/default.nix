@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake builtin-interfaces geometry-msgs ros-environment rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake ros-environment rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ builtin-interfaces geometry-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ builtin-interfaces geometry-msgs std-msgs ];
-  rosExecDepends = [ builtin-interfaces geometry-msgs rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ builtin-interfaces geometry-msgs rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "Generic Messages for Navigation Objectives in Automotive Automation Software";

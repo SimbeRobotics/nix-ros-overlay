@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ardrone-sdk cv-bridge rclcpp sensor-msgs ];
-  propagatedBuildInputs = [ opencv opencv.cxxdev ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ ardrone-sdk cv-bridge opencv opencv.cxxdev rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ardrone-sdk cv-bridge rclcpp sensor-msgs ];
-  rosExecDepends = [ ardrone-sdk cv-bridge rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ ardrone-sdk cv-bridge rclcpp sensor-msgs ];
 
   meta = {
     description = "Control the Parrot JumpingSumo drone via ROS2 topics";

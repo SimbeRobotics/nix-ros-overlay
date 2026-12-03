@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mrpt-gui mrpt-slam python3 python3Packages.pybind11 ];
+  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
   checkInputs = [ python3Packages.numpy ];
+  propagatedBuildInputs = [ mrpt-gui mrpt-slam ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-gui mrpt-slam ];
-  rosExecDepends = [ mrpt-gui mrpt-slam ];
+  passthru.rosExecDepends = [ mrpt-gui mrpt-slam ];
 
   meta = {
     description = "The MRPT C++ library mrpt_graphslam";

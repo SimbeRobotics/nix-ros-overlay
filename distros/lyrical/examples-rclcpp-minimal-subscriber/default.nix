@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp rclcpp-components std-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rclcpp rclcpp-components std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components std-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components std-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components std-msgs ];
 
   meta = {
     description = "Examples of minimal subscribers";

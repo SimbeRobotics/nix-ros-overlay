@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake sophus ];
+  buildInputs = [ cmake ];
   checkInputs = [ clang gbenchmark gtest ];
-  propagatedBuildInputs = [ ceres-solver eigen fmt hdf5 nanoflann onetbb range-v3 ];
+  propagatedBuildInputs = [ ceres-solver eigen fmt hdf5 nanoflann onetbb range-v3 sophus ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ sophus ];
-  rosExecDepends = [ sophus ];
+  passthru.rosExecDepends = [ sophus ];
 
   meta = {
     description = "A generic MCL library for ROS2.";

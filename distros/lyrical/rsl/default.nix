@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ doxygen rclcpp tcb-span ];
+  buildInputs = [ doxygen ];
   checkInputs = [ ament-cmake-ros clang git range-v3 ];
-  propagatedBuildInputs = [ eigen fmt tl-expected-nixpkgs ];
+  propagatedBuildInputs = [ eigen fmt rclcpp tcb-span tl-expected-nixpkgs ];
   nativeBuildInputs = [ doxygen ];
-  rosBuildExportDepends = [ rclcpp tcb-span ];
-  rosExecDepends = [ rclcpp tcb-span ];
+  passthru.rosExecDepends = [ rclcpp tcb-span ];
 
   meta = {
     description = "ROS Support Library";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   buildInputs = [ ament-cmake ament-cmake-python ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosExecDepends = [ rclpy smach smach-msgs std-msgs std-srvs ];
+  passthru.rosExecDepends = [ rclpy smach smach-msgs std-msgs std-srvs ];
 
   meta = {
     description = "The smach_ros package contains extensions for the SMACH library to

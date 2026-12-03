@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake mavlink python3Packages.empy ];
+  buildInputs = [ ament-cmake python3Packages.empy ];
   checkInputs = [ ament-cmake-google-benchmark ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ asio console-bridge ];
+  propagatedBuildInputs = [ asio console-bridge mavlink ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ mavlink ];
-  rosExecDepends = [ mavlink ];
+  passthru.rosExecDepends = [ mavlink ];
 
   meta = {
     description = "MAVLink communication library.

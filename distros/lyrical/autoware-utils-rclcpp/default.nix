@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto autoware-cmake rclcpp ];
+  buildInputs = [ ament-cmake-auto autoware-cmake ];
   checkInputs = [ ament-lint-auto autoware-lint-common std-msgs ];
+  propagatedBuildInputs = [ rclcpp ];
   nativeBuildInputs = [ ament-cmake-auto autoware-cmake ];
-  rosBuildExportDepends = [ rclcpp ];
-  rosExecDepends = [ rclcpp ];
+  passthru.rosExecDepends = [ rclcpp ];
 
   meta = {
     description = "The autoware_utils_rclcpp package";

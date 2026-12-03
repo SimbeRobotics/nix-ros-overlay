@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ bond bondcpp smclib ];
+  passthru.rosExecDepends = [ bond bondcpp smclib ];
 
   meta = {
     description = "A bond allows two processes, A and B, to know when the other has

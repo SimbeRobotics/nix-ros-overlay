@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cv-bridge image-transport pkg-config pluginlib rclcpp rcutils rosidl-default-generators sensor-msgs std-msgs ];
+  buildInputs = [ ament-cmake pkg-config rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ libogg libtheora opencv opencv.cxxdev ];
+  propagatedBuildInputs = [ cv-bridge image-transport libogg libtheora opencv opencv.cxxdev pluginlib rclcpp rcutils sensor-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake pkg-config rosidl-default-generators ];
-  rosBuildExportDepends = [ cv-bridge image-transport pluginlib rclcpp rcutils sensor-msgs std-msgs ];
-  rosExecDepends = [ cv-bridge image-transport pluginlib rclcpp rcutils rosidl-default-runtime sensor-msgs std-msgs ];
+  passthru.rosExecDepends = [ cv-bridge image-transport pluginlib rclcpp rcutils rosidl-default-runtime sensor-msgs std-msgs ];
 
   meta = {
     description = "Theora_image_transport provides a plugin to image_transport for

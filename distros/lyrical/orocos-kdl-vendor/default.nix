@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-vendor-package eigen3-cmake-module ];
+  buildInputs = [ ament-cmake ament-cmake-vendor-package ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen orocos-kdl ];
+  propagatedBuildInputs = [ eigen eigen3-cmake-module orocos-kdl ];
   nativeBuildInputs = [ ament-cmake ament-cmake-vendor-package ];
-  rosBuildExportDepends = [ eigen3-cmake-module ];
-  rosExecDepends = [ eigen3-cmake-module ];
+  passthru.rosExecDepends = [ eigen3-cmake-module ];
 
   meta = {
     description = "Wrapper around orocos_kdl, providing nothing but a dependency on orocos_kdl on some systems.

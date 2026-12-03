@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-lint-cmake ament-cmake-xmllint ament-lint-auto ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ joy-linux teleop-twist-joy teleop-twist-keyboard ];
+  passthru.rosExecDepends = [ joy-linux teleop-twist-joy teleop-twist-keyboard ];
 
   meta = {
     description = "Scripts and launch files for Leo Rover teleoperation";

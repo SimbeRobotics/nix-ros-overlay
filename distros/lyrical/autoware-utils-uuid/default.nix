@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto autoware-cmake unique-identifier-msgs ];
+  buildInputs = [ ament-cmake-auto autoware-cmake ];
   checkInputs = [ ament-lint-auto autoware-lint-common ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost unique-identifier-msgs ];
   nativeBuildInputs = [ ament-cmake-auto autoware-cmake ];
-  rosBuildExportDepends = [ unique-identifier-msgs ];
-  rosExecDepends = [ unique-identifier-msgs ];
+  passthru.rosExecDepends = [ unique-identifier-msgs ];
 
   meta = {
     description = "The autoware_utils_uuid package";

@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosExecDepends = [ rosidl-default-runtime ];
+  passthru.rosExecDepends = [ rosidl-default-runtime ];
 
   meta = {
     description = "Shared-memory descriptor messages for rosidl::Buffer backend serialization.";

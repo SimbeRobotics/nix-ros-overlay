@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp rclcpp-action ros2-control-cmake ];
+  buildInputs = [ ros2-control-cmake ];
   checkInputs = [ ament-cmake-gmock lifecycle-msgs rclcpp-lifecycle test-msgs ];
-  propagatedBuildInputs = [ boost fmt libcap ];
+  propagatedBuildInputs = [ ament-cmake boost fmt libcap rclcpp rclcpp-action ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-cmake rclcpp rclcpp-action ];
-  rosExecDepends = [ rclcpp rclcpp-action ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-action ];
 
   meta = {
     description = "Contains a set of tools that can be used from a hard

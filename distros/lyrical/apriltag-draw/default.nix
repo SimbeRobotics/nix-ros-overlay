@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake apriltag-msgs cv-bridge image-transport rclcpp rclcpp-components ros-environment sensor-msgs ];
+  buildInputs = [ ament-cmake ros-environment ];
   checkInputs = [ ament-cmake-clang-format ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ apriltag-msgs cv-bridge image-transport rclcpp rclcpp-components sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ros-environment ];
-  rosBuildExportDepends = [ apriltag-msgs cv-bridge image-transport rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ apriltag-msgs cv-bridge image-transport rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ apriltag-msgs cv-bridge image-transport rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "ROS package for drawing apriltags on image";

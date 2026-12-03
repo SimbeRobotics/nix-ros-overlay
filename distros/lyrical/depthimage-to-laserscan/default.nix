@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros image-geometry rclcpp rclcpp-components sensor-msgs ];
+  buildInputs = [ ament-cmake-ros ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ opencv opencv.cxxdev ];
+  propagatedBuildInputs = [ image-geometry opencv opencv.cxxdev rclcpp rclcpp-components sensor-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ image-geometry rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ image-geometry rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ image-geometry rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "depthimage_to_laserscan";

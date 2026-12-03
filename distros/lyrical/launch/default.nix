@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-mypy ament-pep257 ament-xmllint python3Packages.pytest python3Packages.pytest-timeout python3Packages.types-pyyaml ];
   propagatedBuildInputs = [ python3Packages.lark python3Packages.osrf-pycommon python3Packages.pyyaml python3Packages.typing-extensions ];
-  rosExecDepends = [ ament-index-python ];
+  passthru.rosExecDepends = [ ament-index-python ];
 
   meta = {
     description = "The ROS launch tool.";

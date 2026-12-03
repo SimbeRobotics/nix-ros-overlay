@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto octomap-msgs sensor-msgs tf2 ];
+  buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ octomap ];
+  propagatedBuildInputs = [ octomap octomap-msgs sensor-msgs tf2 ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ octomap-msgs sensor-msgs tf2 ];
-  rosExecDepends = [ octomap-msgs sensor-msgs tf2 ];
+  passthru.rosExecDepends = [ octomap-msgs sensor-msgs tf2 ];
 
   meta = {
     description = "octomap_ros provides conversion functions between ROS and OctoMap's native types.

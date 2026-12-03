@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp rclcpp-components sensor-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ poco ];
+  propagatedBuildInputs = [ poco rclcpp rclcpp-components sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "ntpd_driver sends TimeReference message time to ntpd server";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ];
+  propagatedBuildInputs = [ rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp ];
-  rosExecDepends = [ rclcpp ];
+  passthru.rosExecDepends = [ rclcpp ];
 
   meta = {
     description = "A package with commonly used math utility code.";

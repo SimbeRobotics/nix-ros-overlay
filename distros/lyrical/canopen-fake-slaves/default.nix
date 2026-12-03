@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake lely-core-libraries lifecycle-msgs rclcpp rclcpp-lifecycle ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ];
+  propagatedBuildInputs = [ lely-core-libraries lifecycle-msgs rclcpp rclcpp-lifecycle ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ lely-core-libraries lifecycle-msgs rclcpp rclcpp-lifecycle ];
-  rosExecDepends = [ lely-core-libraries lifecycle-msgs rclcpp rclcpp-lifecycle ];
+  passthru.rosExecDepends = [ lely-core-libraries lifecycle-msgs rclcpp rclcpp-lifecycle ];
 
   meta = {
     description = "Package with mock canopen slave";

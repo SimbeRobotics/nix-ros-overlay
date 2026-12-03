@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-ros rclcpp rclcpp-components spinnaker-camera-driver ];
+  buildInputs = [ ament-cmake ament-cmake-ros ];
   checkInputs = [ ament-cmake-black ament-cmake-clang-format ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rclcpp rclcpp-components spinnaker-camera-driver ];
   nativeBuildInputs = [ ament-cmake ament-cmake-ros ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components spinnaker-camera-driver ];
-  rosExecDepends = [ rclcpp rclcpp-components spinnaker-camera-driver ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components spinnaker-camera-driver ];
 
   meta = {
     description = "ROS2 driver for synchronized flir cameras using the Spinnaker SDK";

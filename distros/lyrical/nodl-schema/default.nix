@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.jsonschema python3Packages.pydantic python3Packages.pyyaml python3Packages.ruamel-yaml ];
-  rosExecDepends = [ ament-index-python ];
+  passthru.rosExecDepends = [ ament-index-python ];
 
   meta = {
     description = "ROS 2 Node Definition Language (NoDL) schema and validation.";

@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python ament-index-cpp rclcpp rclpy yasmin yasmin-msgs yasmin-ros ];
-  propagatedBuildInputs = [ boost ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
+  propagatedBuildInputs = [ ament-index-cpp boost rclcpp rclpy yasmin yasmin-msgs yasmin-ros ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ ament-index-cpp rclcpp rclpy yasmin yasmin-msgs yasmin-ros ];
-  rosExecDepends = [ ament-index-cpp rclcpp rclpy yasmin yasmin-msgs yasmin-ros ];
+  passthru.rosExecDepends = [ ament-index-cpp rclcpp rclpy yasmin yasmin-msgs yasmin-ros ];
 
   meta = {
     description = "YASMIN viewer for FSM";

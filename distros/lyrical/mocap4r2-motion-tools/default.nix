@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint python3Packages.pytest rosbag2-storage-default-plugins ];
   propagatedBuildInputs = [ python3Packages.numpy ];
-  rosExecDepends = [ geometry-msgs mocap4r2-interfaces rclpy rosbag2-py rosidl-runtime-py sensor-msgs tf2-ros-py ];
+  passthru.rosExecDepends = [ geometry-msgs mocap4r2-interfaces rclpy rosbag2-py rosidl-runtime-py sensor-msgs tf2-ros-py ];
 
   meta = {
     description = "Human motion tools of MOCAP4ROS2: skeleton TF and joint angles, gap filling and zero-phase filtering, and export of recorded sessions to CSV, TUM and C3D";

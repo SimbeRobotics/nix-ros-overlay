@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ joint-state-publisher-gui launch launch-ros robot-state-publisher rviz2 urdf xacro ];
+  passthru.rosExecDepends = [ joint-state-publisher-gui launch launch-ros robot-state-publisher rviz2 urdf xacro ];
 
   meta = {
     description = "URDF and xacro description package for the Robotiq gripper.";

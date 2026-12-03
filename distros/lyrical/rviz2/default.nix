@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake qt5or6.qtbase rviz-common rviz-ogre-vendor ];
+  buildInputs = [ ament-cmake qt5or6.qtbase ];
   checkInputs = [ ament-cmake-lint-cmake ament-cmake-pytest ament-lint-auto ament-lint-common geometry-msgs python3Packages.pyyaml rclcpp sensor-msgs ];
-  propagatedBuildInputs = [ python3 ];
+  propagatedBuildInputs = [ python3 rviz-common rviz-ogre-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rviz-common rviz-ogre-vendor ];
-  rosExecDepends = [ rviz-common rviz-default-plugins rviz-ogre-vendor ];
+  passthru.rosExecDepends = [ rviz-common rviz-default-plugins rviz-ogre-vendor ];
 
   meta = {
     description = "3D visualization tool for ROS.";

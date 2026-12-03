@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros generate-parameter-library moveit-core pluginlib rclcpp rsl tf2 tf2-geometry-msgs tf2-kdl ];
+  buildInputs = [ ament-cmake-ros ];
   checkInputs = [ git moveit-resources-panda-moveit-config ];
-  propagatedBuildInputs = [ fmt range-v3 tl-expected-nixpkgs ];
+  propagatedBuildInputs = [ fmt generate-parameter-library moveit-core pluginlib range-v3 rclcpp rsl tf2 tf2-geometry-msgs tf2-kdl tl-expected-nixpkgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ generate-parameter-library moveit-core pluginlib rclcpp rsl tf2 tf2-geometry-msgs tf2-kdl ];
-  rosExecDepends = [ generate-parameter-library moveit-core pluginlib rclcpp rsl tf2 tf2-geometry-msgs tf2-kdl ];
+  passthru.rosExecDepends = [ generate-parameter-library moveit-core pluginlib rclcpp rsl tf2 tf2-geometry-msgs tf2-kdl ];
 
   meta = {
     description = "Inverse Kinematics solver for MoveIt";

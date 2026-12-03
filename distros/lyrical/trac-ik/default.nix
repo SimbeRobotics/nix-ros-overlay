@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ trac-ik-kinematics-plugin trac-ik-lib ];
+  passthru.rosExecDepends = [ trac-ik-kinematics-plugin trac-ik-lib ];
 
   meta = {
     description = "The ROS packages in this repository were created to provide an improved

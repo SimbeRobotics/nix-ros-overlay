@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ imu-processors imu-transformer ];
+  passthru.rosExecDepends = [ imu-processors imu-transformer ];
 
   meta = {
     description = "imu_pipeline";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cv-bridge rclcpp sensor-msgs std-msgs zbar-ros-interfaces ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ zbar ];
+  propagatedBuildInputs = [ cv-bridge rclcpp sensor-msgs std-msgs zbar zbar-ros-interfaces ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ cv-bridge rclcpp sensor-msgs std-msgs zbar-ros-interfaces ];
-  rosExecDepends = [ cv-bridge rclcpp sensor-msgs std-msgs zbar-ros-interfaces ];
+  passthru.rosExecDepends = [ cv-bridge rclcpp sensor-msgs std-msgs zbar-ros-interfaces ];
 
   meta = {
     description = "Lightweight ROS wrapper for Zbar barcode/qrcode reader library (http://zbar.sourceforge

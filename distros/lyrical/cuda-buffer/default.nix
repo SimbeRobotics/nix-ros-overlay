@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cuda-buffer-backend-msgs rcutils rmw rosidl-buffer ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ cudaPackages.cudatoolkit ];
+  propagatedBuildInputs = [ cuda-buffer-backend-msgs cudaPackages.cudatoolkit rcutils rmw rosidl-buffer ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ cuda-buffer-backend-msgs rcutils rmw rosidl-buffer ];
-  rosExecDepends = [ cuda-buffer-backend-msgs rcutils rmw rosidl-buffer ];
+  passthru.rosExecDepends = [ cuda-buffer-backend-msgs rcutils rmw rosidl-buffer ];
 
   meta = {
     description = "CUDA-backed rosidl::Buffer storage and synchronization utilities,

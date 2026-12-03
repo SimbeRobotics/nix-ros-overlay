@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake builtin-interfaces geometry-msgs rclcpp rclcpp-components rko-lio rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros visualization-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ catch2 ];
-  propagatedBuildInputs = [ eigen nanoflann opencv opencv.cxxdev robin-map spdlog yaml-cpp ];
+  propagatedBuildInputs = [ builtin-interfaces eigen geometry-msgs nanoflann opencv opencv.cxxdev rclcpp rclcpp-components rko-lio robin-map rosbag2-storage sensor-msgs sophus spdlog std-msgs tf2 tf2-ros visualization-msgs yaml-cpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ builtin-interfaces geometry-msgs rclcpp rclcpp-components rko-lio rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros visualization-msgs ];
-  rosExecDepends = [ builtin-interfaces geometry-msgs rclcpp rclcpp-components rko-lio rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros visualization-msgs ];
+  passthru.rosExecDepends = [ builtin-interfaces geometry-msgs rclcpp rclcpp-components rko-lio rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros visualization-msgs ];
 
   meta = {
     description = "ROS2 LiDAR-inertial SLAM and multi-session alignment";

@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ rosidl-default-runtime ];
+  passthru.rosExecDepends = [ rosidl-default-runtime ];
 
   meta = {
     description = "Package defining sensor msgs to be received from NAO robot.";

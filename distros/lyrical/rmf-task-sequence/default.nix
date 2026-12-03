@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake nlohmann-json-schema-validator-vendor rmf-api-msgs rmf-task ];
+  buildInputs = [ cmake ];
   checkInputs = [ ament-cmake-catch2 ament-cmake-uncrustify ];
-  propagatedBuildInputs = [ nlohmann_json ];
+  propagatedBuildInputs = [ nlohmann-json-schema-validator-vendor nlohmann_json rmf-api-msgs rmf-task ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ nlohmann-json-schema-validator-vendor rmf-api-msgs rmf-task ];
-  rosExecDepends = [ nlohmann-json-schema-validator-vendor rmf-api-msgs rmf-task ];
+  passthru.rosExecDepends = [ nlohmann-json-schema-validator-vendor rmf-api-msgs rmf-task ];
 
   meta = {
     description = "Implementation of phase-sequence tasks for the Robotics Middleware Framework";

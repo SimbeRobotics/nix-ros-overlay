@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-flake8 ament-pep257 python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.rospkg ];
   nativeBuildInputs = [ rosidl-default-generators ];
-  rosExecDepends = [ diagnostic-msgs python-qt-binding qt-gui qt-gui-py-common rclpy rqt-gui rqt-gui-py rqt-py-common ];
+  passthru.rosExecDepends = [ diagnostic-msgs python-qt-binding qt-gui qt-gui-py-common rclpy rqt-gui rqt-gui-py rqt-py-common ];
 
   meta = {
     description = "rqt_robot_monitor displays diagnostics_agg topics messages that

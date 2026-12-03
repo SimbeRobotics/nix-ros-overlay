@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake message-filters pcl-msgs rclcpp sensor-msgs std-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ];
-  propagatedBuildInputs = [ eigen pcl ];
+  propagatedBuildInputs = [ eigen message-filters pcl pcl-msgs rclcpp sensor-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ message-filters pcl-msgs rclcpp sensor-msgs std-msgs ];
-  rosExecDepends = [ message-filters pcl-msgs rclcpp sensor-msgs std-msgs ];
+  passthru.rosExecDepends = [ message-filters pcl-msgs rclcpp sensor-msgs std-msgs ];
 
   meta = {
     description = "Provides conversions from PCL data types and ROS message types";

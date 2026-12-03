@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python pluginlib rcpputils rcutils rosbag2-storage ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-gmock ament-lint-auto ament-lint-common rosbag2-test-common std-msgs ];
-  propagatedBuildInputs = [ sqlite yaml-cpp ];
+  propagatedBuildInputs = [ pluginlib rcpputils rcutils rosbag2-storage sqlite yaml-cpp ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ pluginlib rcpputils rcutils rosbag2-storage ];
-  rosExecDepends = [ pluginlib rcpputils rcutils rosbag2-storage ];
+  passthru.rosExecDepends = [ pluginlib rcpputils rcutils rosbag2-storage ];
 
   meta = {
     description = "ROSBag2 SQLite3 storage plugin";

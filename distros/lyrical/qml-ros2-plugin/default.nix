@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp image-transport rclcpp ros-babel-fish tf2-ros ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto example-interfaces qt5.qtquickcontrols2 ros-babel-fish-test-msgs std-srvs ];
-  propagatedBuildInputs = [ qt5.qtbase qt5.qtdeclarative qt5.qtmultimedia yaml-cpp ];
+  propagatedBuildInputs = [ ament-index-cpp image-transport qt5.qtbase qt5.qtdeclarative qt5.qtmultimedia rclcpp ros-babel-fish tf2-ros yaml-cpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp image-transport rclcpp ros-babel-fish tf2-ros ];
-  rosExecDepends = [ ament-index-cpp image-transport rclcpp ros-babel-fish tf2-ros ];
+  passthru.rosExecDepends = [ ament-index-cpp image-transport rclcpp ros-babel-fish tf2-ros ];
 
   meta = {
     description = "A QML plugin for ROS.

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python std-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ];
+  propagatedBuildInputs = [ std-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ std-msgs ];
-  rosExecDepends = [ std-msgs ];
+  passthru.rosExecDepends = [ std-msgs ];
 
   meta = {
     description = "An almost dependency-less library for converting between color spaces";

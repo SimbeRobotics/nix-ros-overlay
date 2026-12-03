@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp rclcpp-lifecycle ros2-medkit-cmake ros2-medkit-fault-detection ros2-medkit-msgs ];
+  buildInputs = [ ament-cmake ros2-medkit-cmake ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-clang-tidy ament-cmake-gtest ament-lint-auto ament-lint-common launch-testing-ament-cmake launch-testing-ros rcl-interfaces rclpy ros2-medkit-fault-manager std-msgs ];
+  propagatedBuildInputs = [ rclcpp rclcpp-lifecycle ros2-medkit-fault-detection ros2-medkit-msgs ];
   nativeBuildInputs = [ ament-cmake ros2-medkit-cmake ];
-  rosBuildExportDepends = [ rclcpp rclcpp-lifecycle ros2-medkit-fault-detection ros2-medkit-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-lifecycle ros2-medkit-fault-detection ros2-medkit-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-lifecycle ros2-medkit-fault-detection ros2-medkit-msgs ];
 
   meta = {
     description = "Client library for easy fault reporting with local filtering";

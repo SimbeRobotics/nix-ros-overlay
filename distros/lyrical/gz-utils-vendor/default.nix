@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core ament-cmake-test ament-cmake-vendor-package cmake gz-cmake-vendor spdlog-vendor ];
+  buildInputs = [ ament-cmake-core ament-cmake-test ament-cmake-vendor-package cmake ];
   checkInputs = [ ament-cmake-copyright ament-cmake-lint-cmake ament-cmake-xmllint ];
-  propagatedBuildInputs = [ cli11 ];
+  propagatedBuildInputs = [ cli11 gz-cmake-vendor spdlog-vendor ];
   nativeBuildInputs = [ ament-cmake-core ament-cmake-test ament-cmake-vendor-package cmake ];
-  rosBuildExportDepends = [ gz-cmake-vendor spdlog-vendor ];
-  rosExecDepends = [ gz-cmake-vendor spdlog-vendor ];
+  passthru.rosExecDepends = [ gz-cmake-vendor spdlog-vendor ];
 
   meta = {
     description = "Vendor package for: gz-utils 4.0.0

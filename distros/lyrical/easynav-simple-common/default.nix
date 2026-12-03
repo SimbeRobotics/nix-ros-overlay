@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake easynav-common nav-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ easynav-common nav-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ easynav-common nav-msgs ];
-  rosExecDepends = [ easynav-common nav-msgs ];
+  passthru.rosExecDepends = [ easynav-common nav-msgs ];
 
   meta = {
     description = "Easy Navigation: Simple Common package.";

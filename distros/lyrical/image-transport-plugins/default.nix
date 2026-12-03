@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ compressed-depth-image-transport compressed-image-transport theora-image-transport zstd-image-transport ];
+  passthru.rosExecDepends = [ compressed-depth-image-transport compressed-image-transport theora-image-transport zstd-image-transport ];
 
   meta = {
     description = "A set of plugins for publishing and subscribing to sensor_msgs/Image topics

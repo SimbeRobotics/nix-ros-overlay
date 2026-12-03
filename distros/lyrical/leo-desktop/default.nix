@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ leo leo-viz ];
+  passthru.rosExecDepends = [ leo leo-viz ];
 
   meta = {
     description = "Metapackage of software for operating Leo Rover from ROS desktop";

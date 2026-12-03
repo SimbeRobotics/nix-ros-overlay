@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp libGL libGLU nlohmann_json qml6-ros2-plugin yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake libGL libGLU nlohmann_json ];
   checkInputs = [ ament-lint-auto ros-babel-fish-test-msgs ];
-  propagatedBuildInputs = [ qt6.qtbase qt6.qtdeclarative ];
+  propagatedBuildInputs = [ ament-index-cpp qml6-ros2-plugin qt6.qtbase qt6.qtdeclarative yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp qml6-ros2-plugin yaml-cpp-vendor ];
-  rosExecDepends = [ ament-index-cpp qml6-ros2-plugin yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ ament-index-cpp qml6-ros2-plugin yaml-cpp-vendor ];
 
   meta = {
     description = "QML-based robotics visualization and control tool for ROS 2.";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   buildInputs = [ python3Packages.setuptools ];
   nativeBuildInputs = [ python3Packages.setuptools ];
-  rosExecDepends = [ diagnostic-msgs python-qt-binding qt-gui rclpy rqt-console rqt-gui rqt-gui-py rqt-robot-monitor ];
+  passthru.rosExecDepends = [ diagnostic-msgs python-qt-binding qt-gui rclpy rqt-console rqt-gui rqt-gui-py rqt-robot-monitor ];
 
   meta = {
     description = "rqt_robot_dashboard provides an infrastructure for building robot dashboard plugins in rqt.";

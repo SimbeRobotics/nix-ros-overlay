@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-nodl nodl-common-interfaces nodl-generator-cpp nodl-schema ros2nodl ];
+  passthru.rosExecDepends = [ ament-nodl nodl-common-interfaces nodl-generator-cpp nodl-schema ros2nodl ];
 
   meta = {
     description = "ROS 2 Node Definition Language (NoDL) metapackage.";

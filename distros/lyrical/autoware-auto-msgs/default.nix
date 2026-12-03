@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake-auto geometry-msgs rosidl-default-generators sensor-msgs std-msgs ];
+  buildInputs = [ ament-cmake-auto rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ action-msgs geometry-msgs sensor-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ action-msgs geometry-msgs sensor-msgs std-msgs ];
-  rosExecDepends = [ action-msgs geometry-msgs rosidl-default-runtime sensor-msgs std-msgs ];
+  passthru.rosExecDepends = [ action-msgs geometry-msgs rosidl-default-runtime sensor-msgs std-msgs ];
 
   meta = {
     description = "Interfaces between core Autoware.Auto components";

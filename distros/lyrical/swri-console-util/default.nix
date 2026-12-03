@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp ];
-  rosExecDepends = [ rclcpp ];
+  passthru.rosExecDepends = [ rclcpp ];
 
   meta = {
     description = "Utility functions for interacting with console";

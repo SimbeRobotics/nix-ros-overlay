@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosidl-default-generators ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rosidl-default-generators ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rosidl-default-generators ];
-  rosExecDepends = [ rosidl-default-generators ];
+  passthru.rosExecDepends = [ rosidl-default-generators ];
 
   meta = {
     description = "UBLOX UBX Interfaces";

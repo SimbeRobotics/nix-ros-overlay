@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.numpy python3Packages.pyserial ];
-  rosExecDepends = [ geometry-msgs nmea-msgs rclpy sensor-msgs tf-transformations ];
+  passthru.rosExecDepends = [ geometry-msgs nmea-msgs rclpy sensor-msgs tf-transformations ];
 
   meta = {
     description = "Package to parse NMEA strings and publish a very simple GPS message. Does not

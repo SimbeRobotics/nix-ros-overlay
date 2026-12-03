@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ pcl-conversions pcl-msgs pcl-ros ];
+  passthru.rosExecDepends = [ pcl-conversions pcl-msgs pcl-ros ];
 
   meta = {
     description = "PCL (Point Cloud Library) ROS interface stack. PCL-ROS is the preferred

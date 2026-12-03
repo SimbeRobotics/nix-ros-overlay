@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake builtin-interfaces rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ action-msgs builtin-interfaces std-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ action-msgs builtin-interfaces std-msgs ];
-  rosExecDepends = [ action-msgs builtin-interfaces rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ action-msgs builtin-interfaces rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "Messages and service files for the ROS2 Planning System";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pluginlib rcutils rosbag2-compression zstd-cmake-module ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gmock ament-lint-auto ament-lint-common rclcpp rosbag2-test-common ];
+  propagatedBuildInputs = [ pluginlib rcutils rosbag2-compression zstd-cmake-module ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ pluginlib rcutils rosbag2-compression zstd-cmake-module ];
-  rosExecDepends = [ pluginlib rcutils rosbag2-compression zstd-cmake-module ];
+  passthru.rosExecDepends = [ pluginlib rcutils rosbag2-compression zstd-cmake-module ];
 
   meta = {
     description = "Zstandard compression library implementation of rosbag2_compression";

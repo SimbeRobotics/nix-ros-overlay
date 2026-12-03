@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geodesy geographic-msgs ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ geodesy geographic-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ geodesy geographic-msgs ];
-  rosExecDepends = [ geodesy geographic-msgs ];
+  passthru.rosExecDepends = [ geodesy geographic-msgs ];
 
   meta = {
     description = "Geographic information metapackage.

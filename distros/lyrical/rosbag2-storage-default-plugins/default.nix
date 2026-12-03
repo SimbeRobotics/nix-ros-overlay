@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ rosbag2-storage-mcap rosbag2-storage-sqlite3 ];
+  passthru.rosExecDepends = [ rosbag2-storage-mcap rosbag2-storage-sqlite3 ];
 
   meta = {
     description = "Intermediate metapackage to point at default storage plugin(s) for rosbag2";

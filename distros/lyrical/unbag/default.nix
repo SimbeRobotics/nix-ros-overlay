@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common ];
   propagatedBuildInputs = [ python3Packages.numpy python3Packages.opencv4 python3Packages.pyyaml python3Packages.tqdm qt5.qtsvg ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosExecDepends = [ ament-index-python rclpy ros2cli rosbag2-compression-zstd rosbag2-py rosidl-runtime-py sensor-msgs tf2-msgs ];
+  passthru.rosExecDepends = [ ament-index-python rclpy ros2cli rosbag2-compression-zstd rosbag2-py rosidl-runtime-py sensor-msgs tf2-msgs ];
 
   meta = {
     description = "A ROS 2 tool for exporting bags to human readable files. Supports pluggable export routines to handle any message type.";

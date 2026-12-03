@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-ros ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-cpplint ];
+  propagatedBuildInputs = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-ros ];
-  rosExecDepends = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-ros ];
+  passthru.rosExecDepends = [ geometry-msgs nav-msgs rclcpp rclcpp-components sensor-msgs tf2-ros ];
 
   meta = {
     description = "Processors for sensor_msgs::Imu data";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pkg-config rclcpp rclcpp-components rtcm-msgs ];
+  buildInputs = [ ament-cmake pkg-config ];
   checkInputs = [ ament-cmake-copyright ament-cmake-cppcheck ament-cmake-uncrustify ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ curl ];
+  propagatedBuildInputs = [ curl rclcpp rclcpp-components rtcm-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components rtcm-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components rtcm-msgs std-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components rtcm-msgs std-msgs ];
 
   meta = {
     description = "Publishes RTCM ntrip messages from an external mountpoint";

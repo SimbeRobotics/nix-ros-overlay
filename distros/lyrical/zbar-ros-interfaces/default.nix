@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosidl-default-generators vision-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ vision-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ vision-msgs ];
-  rosExecDepends = [ rosidl-default-runtime vision-msgs ];
+  passthru.rosExecDepends = [ rosidl-default-runtime vision-msgs ];
 
   meta = {
     description = "Package containing interfaces for zbar_ros to use to publish results";

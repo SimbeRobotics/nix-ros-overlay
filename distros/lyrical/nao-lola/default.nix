@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nao-command-msgs nao-sensor-msgs rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost nao-command-msgs nao-sensor-msgs rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ nao-command-msgs nao-sensor-msgs rclcpp ];
-  rosExecDepends = [ nao-command-msgs nao-sensor-msgs rclcpp ];
+  passthru.rosExecDepends = [ nao-command-msgs nao-sensor-msgs rclcpp ];
 
   meta = {
     description = "Packages that allow communicating with the NAO's Lola middle-ware.";

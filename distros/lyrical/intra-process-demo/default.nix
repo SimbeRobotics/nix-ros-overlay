@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake example-interfaces opencv.cxxdev rclcpp sensor-msgs ];
+  buildInputs = [ ament-cmake example-interfaces opencv.cxxdev ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common launch launch-testing launch-testing-ament-cmake launch-testing-ros rmw-implementation-cmake ];
-  propagatedBuildInputs = [ opencv ];
+  propagatedBuildInputs = [ opencv rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp sensor-msgs ];
-  rosExecDepends = [ rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ rclcpp sensor-msgs ];
 
   meta = {
     description = "Demonstrations of intra process communication.";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ros-environment rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake ros-environment rosidl-default-generators ];
   checkInputs = [ ament-cmake-xmllint ];
+  propagatedBuildInputs = [ std-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ std-msgs ];
-  rosExecDepends = [ rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "ROS messages and services for Novatel OEM6";

@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-index-python launch launch-ros robot-state-publisher rviz2 xacro ];
+  passthru.rosExecDepends = [ ament-index-python launch launch-ros robot-state-publisher rviz2 xacro ];
 
   meta = {
     description = "TODO: Package description";

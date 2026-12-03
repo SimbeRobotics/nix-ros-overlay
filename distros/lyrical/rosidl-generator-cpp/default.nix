@@ -16,10 +16,9 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ python3 ];
-  nativeBuildInputs = [ ament-cmake python3 ];
-  rosBuildExportDepends = [ ament-cmake-core rosidl-cmake rosidl-generator-c rosidl-pycommon rosidl-runtime-cpp ];
-  rosExecDepends = [ ament-index-python rosidl-cli rosidl-generator-type-description rosidl-parser ];
+  propagatedBuildInputs = [ ament-cmake-core python3 rosidl-cmake rosidl-generator-c rosidl-pycommon rosidl-runtime-cpp ];
+  nativeBuildInputs = [ ament-cmake ament-cmake-core python3 rosidl-pycommon ];
+  passthru.rosExecDepends = [ ament-index-python rosidl-cli rosidl-generator-type-description rosidl-parser ];
 
   meta = {
     description = "Generate the ROS interfaces in C++.";

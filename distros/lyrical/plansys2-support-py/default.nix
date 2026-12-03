@@ -14,10 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_python";
-  buildInputs = [ lifecycle-msgs plansys2-msgs rclpy ];
   checkInputs = [ ament-copyright ament-flake8 ament-index-python ament-pep257 plansys2-bringup plansys2-pddl-parser python3Packages.pytest ros2launch std-msgs ];
-  rosBuildExportDepends = [ lifecycle-msgs plansys2-msgs rclpy ];
-  rosExecDepends = [ lifecycle-msgs plansys2-msgs rclpy ];
+  propagatedBuildInputs = [ lifecycle-msgs plansys2-msgs rclpy ];
+  passthru.rosExecDepends = [ lifecycle-msgs plansys2-msgs rclpy ];
 
   meta = {
     description = "This package contains modules for developing PlanSys components in Python";

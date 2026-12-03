@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake can-msgs lusb rclcpp rclcpp-components rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-cmake-gtest ];
+  propagatedBuildInputs = [ can-msgs lusb rclcpp rclcpp-components std-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ can-msgs lusb rclcpp rclcpp-components std-msgs ];
-  rosExecDepends = [ can-msgs lusb rclcpp rclcpp-components rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ can-msgs lusb rclcpp rclcpp-components rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "Driver to interface with the Dataspeed Inc. USB CAN Tool";

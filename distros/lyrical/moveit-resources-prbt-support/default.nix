@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ xacro ];
+  passthru.rosExecDepends = [ xacro ];
 
   meta = {
     description = "Mechanical, kinematic and visual description

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto camera-info-manager cv-bridge image-transport rcl-interfaces rclcpp rclcpp-components ];
+  buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ camera-info-manager cv-bridge image-transport rcl-interfaces rclcpp rclcpp-components ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ camera-info-manager cv-bridge image-transport rcl-interfaces rclcpp rclcpp-components ];
-  rosExecDepends = [ camera-info-manager cv-bridge image-transport rcl-interfaces rclcpp rclcpp-components ];
+  passthru.rosExecDepends = [ camera-info-manager cv-bridge image-transport rcl-interfaces rclcpp rclcpp-components ];
 
   meta = {
     description = "Contains a node publish an image stream from single image file

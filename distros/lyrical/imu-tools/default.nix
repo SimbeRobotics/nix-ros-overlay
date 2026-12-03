@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ imu-complementary-filter imu-filter-madgwick rviz-imu-plugin ];
+  passthru.rosExecDepends = [ imu-complementary-filter imu-filter-madgwick rviz-imu-plugin ];
 
   meta = {
     description = "Various tools for IMU devices";

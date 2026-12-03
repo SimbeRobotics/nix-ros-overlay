@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cv-bridge geometry-msgs image-geometry image-transport jsk-ros1-ros2-compat message-filters pcl-conversions rclcpp ros-environment rosidl-default-generators sensor-msgs std-msgs std-srvs tf2-geometry-msgs tf2-ros ];
+  buildInputs = [ ament-cmake ros-environment rosidl-default-generators ];
   checkInputs = [ launch-ros launch-testing launch-testing-ament-cmake python3Packages.numpy python3Packages.scipy ];
-  propagatedBuildInputs = [ boost pcl ];
+  propagatedBuildInputs = [ boost cv-bridge geometry-msgs image-geometry image-transport jsk-ros1-ros2-compat message-filters pcl pcl-conversions rclcpp sensor-msgs std-msgs std-srvs tf2-geometry-msgs tf2-ros ];
   nativeBuildInputs = [ ament-cmake ros-environment rosidl-default-generators ];
-  rosBuildExportDepends = [ cv-bridge geometry-msgs image-geometry image-transport jsk-ros1-ros2-compat message-filters pcl-conversions rclcpp sensor-msgs std-msgs std-srvs tf2-geometry-msgs tf2-ros ];
-  rosExecDepends = [ cv-bridge geometry-msgs image-geometry image-transport jsk-ros1-ros2-compat message-filters pcl-conversions rclcpp rosidl-default-runtime sensor-msgs std-msgs std-srvs tf2-geometry-msgs tf2-ros ];
+  passthru.rosExecDepends = [ cv-bridge geometry-msgs image-geometry image-transport jsk-ros1-ros2-compat message-filters pcl-conversions rclcpp rosidl-default-runtime sensor-msgs std-msgs std-srvs tf2-geometry-msgs tf2-ros ];
 
   meta = {
     description = "A simple viewer for ROS image topics with draw-on features";

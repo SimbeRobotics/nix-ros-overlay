@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gtest cmake mola-kernel mrpt-core ros-environment ];
+  buildInputs = [ ament-cmake ament-cmake-gtest cmake ros-environment ];
   checkInputs = [ ament-cmake-pep257 ament-cmake-xmllint ament-lint-auto ];
-  propagatedBuildInputs = [ cli11 onetbb ];
+  propagatedBuildInputs = [ cli11 mola-kernel mrpt-core onetbb ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gtest cmake ];
-  rosBuildExportDepends = [ mola-kernel mrpt-core ];
-  rosExecDepends = [ mola-kernel mrpt-core ];
+  passthru.rosExecDepends = [ mola-kernel mrpt-core ];
 
   meta = {
     description = "Launcher app for MOLA systems";

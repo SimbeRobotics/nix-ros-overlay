@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ nlohmann_json rcpputils rcutils rmw-security-common zenoh-cpp-vendor ];
+  buildInputs = [ nlohmann_json ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ tinyxml-2 ];
-  rosBuildExportDepends = [ rcpputils rcutils rmw-security-common zenoh-cpp-vendor ];
-  rosExecDepends = [ rcpputils rcutils rmw-security-common zenoh-cpp-vendor ];
+  propagatedBuildInputs = [ rcpputils rcutils rmw-security-common tinyxml-2 zenoh-cpp-vendor ];
+  passthru.rosExecDepends = [ rcpputils rcutils rmw-security-common zenoh-cpp-vendor ];
 
   meta = {
     description = "This package generates config files to enforce security with Zenoh";

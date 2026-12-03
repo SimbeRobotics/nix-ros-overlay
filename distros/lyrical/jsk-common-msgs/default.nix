@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ros-environment ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ros-environment ];
-  rosExecDepends = [ jsk-footstep-msgs jsk-gui-msgs jsk-hark-msgs posedetection-msgs speech-recognition-msgs ];
+  passthru.rosExecDepends = [ jsk-footstep-msgs jsk-gui-msgs jsk-hark-msgs posedetection-msgs speech-recognition-msgs ];
 
   meta = {
     description = "<p>Metapackage that contains commonly used messages for jsk-ros-pkg</p>";

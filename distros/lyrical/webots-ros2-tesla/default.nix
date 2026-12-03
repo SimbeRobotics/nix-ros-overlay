@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.numpy python3Packages.opencv4 ];
-  rosExecDepends = [ ackermann-msgs builtin-interfaces rclpy webots-ros2-driver ];
+  passthru.rosExecDepends = [ ackermann-msgs builtin-interfaces rclpy webots-ros2-driver ];
 
   meta = {
     description = "Tesla ROS2 interface for Webots.";

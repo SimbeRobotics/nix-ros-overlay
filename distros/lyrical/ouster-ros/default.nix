@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake class-loader cv-bridge eigen geometry-msgs libtins libzip ouster-sensor-msgs pcl pcl-conversions rclcpp rclcpp-components rclcpp-lifecycle rosidl-default-generators sensor-msgs std-msgs std-srvs tf2-eigen tf2-ros ];
+  buildInputs = [ ament-cmake eigen libtins libzip pcl rosidl-default-generators tf2-eigen ];
   checkInputs = [ ament-cmake-gtest gtest ];
-  propagatedBuildInputs = [ curl jsoncpp spdlog ];
+  propagatedBuildInputs = [ class-loader curl cv-bridge geometry-msgs jsoncpp ouster-sensor-msgs pcl-conversions rclcpp rclcpp-components rclcpp-lifecycle sensor-msgs spdlog std-msgs std-srvs tf2-ros ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ class-loader cv-bridge geometry-msgs ouster-sensor-msgs pcl-conversions rclcpp rclcpp-components rclcpp-lifecycle sensor-msgs std-msgs std-srvs tf2-ros ];
-  rosExecDepends = [ class-loader cv-bridge geometry-msgs launch launch-ros ouster-sensor-msgs pcl-conversions rclcpp rclcpp-components rclcpp-lifecycle rosidl-default-runtime sensor-msgs std-msgs std-srvs tf2-ros ];
+  passthru.rosExecDepends = [ class-loader cv-bridge geometry-msgs launch launch-ros ouster-sensor-msgs pcl-conversions rclcpp rclcpp-components rclcpp-lifecycle rosidl-default-runtime sensor-msgs std-msgs std-srvs tf2-ros ];
 
   meta = {
     description = "Ouster ROS2 driver";

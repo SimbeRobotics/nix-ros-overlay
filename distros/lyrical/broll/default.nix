@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-ros pkg-config rclcpp rclcpp-components rcutils sensor-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-ros pkg-config ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ ffmpeg ];
+  propagatedBuildInputs = [ ffmpeg rclcpp rclcpp-components rcutils sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-ros ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components rcutils sensor-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components rcutils sensor-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components rcutils sensor-msgs ];
 
   meta = {
     description = "B-Roll utility library for interacting with video stream data in the context of rosbag2";

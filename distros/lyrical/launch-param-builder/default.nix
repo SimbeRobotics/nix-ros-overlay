@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.pyyaml ];
-  rosExecDepends = [ ament-index-python rclpy xacro ];
+  passthru.rosExecDepends = [ ament-index-python rclpy xacro ];
 
   meta = {
     description = "Python library for loading parameters in launch files";

@@ -14,11 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_python";
-  buildInputs = [ crazyflie-interfaces rclpy ];
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 python3Packages.pytest ];
-  propagatedBuildInputs = [ python3Packages.transforms3d ];
-  rosBuildExportDepends = [ crazyflie-interfaces rclpy ];
-  rosExecDepends = [ crazyflie-interfaces rclpy ];
+  propagatedBuildInputs = [ crazyflie-interfaces python3Packages.transforms3d rclpy ];
+  passthru.rosExecDepends = [ crazyflie-interfaces rclpy ];
 
   meta = {
     description = "Simple Python Interface for Crayzswarm2";

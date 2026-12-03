@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mrpt-common mrpt-tfest mrpt-viz python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ tinyxml-2 ];
+  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ mrpt-common mrpt-tfest mrpt-viz tinyxml-2 ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-common mrpt-tfest mrpt-viz ];
-  rosExecDepends = [ mrpt-common mrpt-tfest mrpt-viz ];
+  passthru.rosExecDepends = [ mrpt-common mrpt-tfest mrpt-viz ];
 
   meta = {
     description = "The MRPT C++ library mrpt_obs";

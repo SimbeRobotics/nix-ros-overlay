@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake plansys2-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-index-cpp ament-lint-auto ament-lint-common rclcpp ];
+  propagatedBuildInputs = [ plansys2-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ plansys2-msgs ];
-  rosExecDepends = [ plansys2-msgs ];
+  passthru.rosExecDepends = [ plansys2-msgs ];
 
   meta = {
     description = "This package contains a library for parsing PDDL domains and problems.

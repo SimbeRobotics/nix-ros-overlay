@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-auto geometry-msgs rclcpp ];
+  buildInputs = [ ament-cmake ament-cmake-auto ];
   checkInputs = [ ament-lint-auto ouxt-common ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost geometry-msgs rclcpp ];
   nativeBuildInputs = [ ament-cmake ament-cmake-auto ];
-  rosBuildExportDepends = [ geometry-msgs rclcpp ];
-  rosExecDepends = [ geometry-msgs rclcpp ];
+  passthru.rosExecDepends = [ geometry-msgs rclcpp ];
 
   meta = {
     description = "Utility library for boost geometry";

@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   propagatedBuildInputs = [ python3 python3Packages.jinja2 ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-index-python cx-plugin cx-utils pluginlib rclcpp rclcpp-action rosidl-runtime-py ];
+  passthru.rosExecDepends = [ ament-index-python cx-plugin cx-utils pluginlib rclcpp rclcpp-action rosidl-runtime-py ];
 
   meta = {
     description = "Generate CLIPS bindings to use ROS messages, actions and services";

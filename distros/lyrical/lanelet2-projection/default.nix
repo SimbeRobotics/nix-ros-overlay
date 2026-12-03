@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core lanelet2-io mrt-cmake-modules ];
+  buildInputs = [ ament-cmake-core ];
   checkInputs = [ gtest ];
-  propagatedBuildInputs = [ geographiclib ];
+  propagatedBuildInputs = [ geographiclib lanelet2-io mrt-cmake-modules ];
   nativeBuildInputs = [ ament-cmake-core mrt-cmake-modules ];
-  rosBuildExportDepends = [ lanelet2-io mrt-cmake-modules ];
-  rosExecDepends = [ lanelet2-io ];
+  passthru.rosExecDepends = [ lanelet2-io ];
 
   meta = {
     description = "Lanelet2 projection library for lat/lon to local x/y conversion";

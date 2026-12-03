@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-black ament-cmake-lint-cmake ament-cmake-xmllint ament-lint-auto ];
   propagatedBuildInputs = [ python3Packages.smbus2 ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-index-python geometry-msgs image-proc launch launch-ros leo-description leo-filters leo-fw leo-msgs rclpy robot-state-publisher rosapi rosbridge-server sensor-msgs tf-transformations web-video-server xacro ];
+  passthru.rosExecDepends = [ ament-index-python geometry-msgs image-proc launch launch-ros leo-description leo-filters leo-fw leo-msgs rclpy robot-state-publisher rosapi rosbridge-server sensor-msgs tf-transformations web-video-server xacro ];
 
   meta = {
     description = "Scripts and launch files for starting basic Leo Rover functionalities.";

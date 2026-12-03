@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-pytest python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.numpy ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosExecDepends = [ action-msgs control-msgs geometry-msgs moveit-msgs rcl-interfaces rclpy sensor-msgs shape-msgs std-msgs std-srvs trajectory-msgs ];
+  passthru.rosExecDepends = [ action-msgs control-msgs geometry-msgs moveit-msgs rcl-interfaces rclpy sensor-msgs shape-msgs std-msgs std-srvs trajectory-msgs ];
 
   meta = {
     description = "Basic Python interface for MoveIt 2 built on top of ROS 2 actions and services";

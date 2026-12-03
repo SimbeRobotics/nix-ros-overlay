@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python rclpy ros-environment yasmin yasmin-factory yasmin-plugins-manager ];
+  buildInputs = [ ament-cmake ament-cmake-python ros-environment ];
   checkInputs = [ ament-cmake-pytest ];
-  propagatedBuildInputs = [ python3Packages.pyqt6 python3Packages.tqdm ];
+  propagatedBuildInputs = [ python3Packages.pyqt6 python3Packages.tqdm rclpy yasmin yasmin-factory yasmin-plugins-manager ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ rclpy yasmin yasmin-factory yasmin-plugins-manager ];
-  rosExecDepends = [ rclpy yasmin yasmin-factory yasmin-plugins-manager yasmin-ros ];
+  passthru.rosExecDepends = [ rclpy yasmin yasmin-factory yasmin-plugins-manager yasmin-ros ];
 
   meta = {
     description = "Editor for YASMIN (Yet Another State MachINe)";

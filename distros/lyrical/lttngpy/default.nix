@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
   propagatedBuildInputs = [ lttng-tools ];
   nativeBuildInputs = [ ament-cmake pkg-config ];
-  rosExecDepends = [ rpyutils ];
+  passthru.rosExecDepends = [ rpyutils ];
 
   meta = {
     description = "liblttng-ctl Python bindings";

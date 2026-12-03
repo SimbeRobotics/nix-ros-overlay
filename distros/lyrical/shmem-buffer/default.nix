@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rcutils rmw rosidl-buffer shmem-buffer-backend-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rcutils rmw rosidl-buffer shmem-buffer-backend-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rcutils rmw rosidl-buffer shmem-buffer-backend-msgs ];
-  rosExecDepends = [ rcutils rmw rosidl-buffer shmem-buffer-backend-msgs ];
+  passthru.rosExecDepends = [ rcutils rmw rosidl-buffer shmem-buffer-backend-msgs ];
 
   meta = {
     description = "Shared-memory rosidl::Buffer storage, and same-host

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp kairos plansys2-core plansys2-msgs plansys2-pddl-parser rclcpp rclcpp-lifecycle std-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-cmake-ros ament-lint-auto ament-lint-common lifecycle-msgs ];
+  propagatedBuildInputs = [ ament-index-cpp kairos plansys2-core plansys2-msgs plansys2-pddl-parser rclcpp rclcpp-lifecycle std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp kairos plansys2-core plansys2-msgs plansys2-pddl-parser rclcpp rclcpp-lifecycle std-msgs ];
-  rosExecDepends = [ ament-index-cpp kairos plansys2-core plansys2-msgs plansys2-pddl-parser rclcpp rclcpp-lifecycle std-msgs ];
+  passthru.rosExecDepends = [ ament-index-cpp kairos plansys2-core plansys2-msgs plansys2-pddl-parser rclcpp rclcpp-lifecycle std-msgs ];
 
   meta = {
     description = "This package contains the Domain Expert module for the ROS2 Planning System";

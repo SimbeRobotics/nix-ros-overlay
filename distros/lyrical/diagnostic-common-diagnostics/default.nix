@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-lint-cmake ament-cmake-pytest ament-cmake-xmllint ament-lint-auto launch-testing-ament-cmake ];
   propagatedBuildInputs = [ lm_sensors python3Packages.ntplib python3Packages.psutil ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosExecDepends = [ diagnostic-updater rclpy ];
+  passthru.rosExecDepends = [ diagnostic-updater rclpy ];
 
   meta = {
     description = "Common diagnostic functions for e.g. HD or CPU usage.";

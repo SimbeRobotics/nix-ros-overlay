@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto backward-ros rclcpp rcutils ];
+  buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-cmake-gtest ];
-  propagatedBuildInputs = [ fmt ];
+  propagatedBuildInputs = [ backward-ros fmt rclcpp rcutils ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ backward-ros rclcpp rcutils ];
-  rosExecDepends = [ backward-ros rclcpp rcutils ];
+  passthru.rosExecDepends = [ backward-ros rclcpp rcutils ];
 
   meta = {
     description = "A modern, ROS 2 logging library that provides fmt-style formatting as a replacement for RCLCPP logging macros";

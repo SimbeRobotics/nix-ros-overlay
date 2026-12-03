@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ur-client-library ur-robot-driver yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gmock ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen ];
+  propagatedBuildInputs = [ eigen rclcpp ur-client-library ur-robot-driver yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp ur-client-library ur-robot-driver yaml-cpp-vendor ];
-  rosExecDepends = [ rclcpp ur-client-library ur-robot-driver yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ rclcpp ur-client-library ur-robot-driver yaml-cpp-vendor ];
 
   meta = {
     description = "Package for extracting the factory calibration from a UR robot and change it such that it can be used by ur_description to gain a correct URDF";

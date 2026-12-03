@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto ament-cmake-python pal-statistics-msgs rclcpp rclcpp-lifecycle rclpy ];
+  buildInputs = [ ament-cmake-auto ament-cmake-python ];
   checkInputs = [ ament-cmake-gmock ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost pal-statistics-msgs rclcpp rclcpp-lifecycle rclpy ];
   nativeBuildInputs = [ ament-cmake-auto ament-cmake-python ];
-  rosBuildExportDepends = [ pal-statistics-msgs rclcpp rclcpp-lifecycle rclpy ];
-  rosExecDepends = [ pal-statistics-msgs rclcpp rclcpp-lifecycle rclpy ];
+  passthru.rosExecDepends = [ pal-statistics-msgs rclcpp rclcpp-lifecycle rclpy ];
 
   meta = {
     description = "The pal_statistics package";

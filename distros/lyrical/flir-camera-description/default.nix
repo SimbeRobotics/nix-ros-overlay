@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ robot-state-publisher urdf xacro ];
+  passthru.rosExecDepends = [ robot-state-publisher urdf xacro ];
 
   meta = {
     description = "FLIR camera Description package";

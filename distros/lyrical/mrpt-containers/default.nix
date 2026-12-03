@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mrpt-common mrpt-core mrpt-typemeta python3 python3Packages.pybind11 ];
+  buildInputs = [ cmake python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ mrpt-common mrpt-core mrpt-typemeta ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-common mrpt-core mrpt-typemeta ];
-  rosExecDepends = [ mrpt-common mrpt-core mrpt-typemeta ];
+  passthru.rosExecDepends = [ mrpt-common mrpt-core mrpt-typemeta ];
 
   meta = {
     description = "The MRPT C++ library mrpt_containers";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mrpt-maps mrpt-topography python3 python3Packages.pybind11 ];
+  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
   checkInputs = [ python3Packages.numpy ];
-  propagatedBuildInputs = [ onetbb ];
+  propagatedBuildInputs = [ mrpt-maps mrpt-topography onetbb ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-maps mrpt-topography ];
-  rosExecDepends = [ mrpt-maps mrpt-topography ];
+  passthru.rosExecDepends = [ mrpt-maps mrpt-topography ];
 
   meta = {
     description = "The MRPT C++ library mrpt_slam";

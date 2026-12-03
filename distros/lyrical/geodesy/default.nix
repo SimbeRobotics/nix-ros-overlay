@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake angles geographic-msgs geometry-msgs python3Packages.catkin-pkg sensor-msgs unique-identifier-msgs ];
-  propagatedBuildInputs = [ python3Packages.pyproj ];
+  buildInputs = [ ament-cmake python3Packages.catkin-pkg ];
+  propagatedBuildInputs = [ angles geographic-msgs geometry-msgs python3Packages.pyproj sensor-msgs unique-identifier-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ angles geographic-msgs geometry-msgs sensor-msgs unique-identifier-msgs ];
-  rosExecDepends = [ angles geographic-msgs geometry-msgs sensor-msgs unique-identifier-msgs ];
+  passthru.rosExecDepends = [ angles geographic-msgs geometry-msgs sensor-msgs unique-identifier-msgs ];
 
   meta = {
     description = "Python and C++ interfaces for manipulating geodetic coordinates.";

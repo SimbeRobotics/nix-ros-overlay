@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mola-kernel mrpt-gui mrpt-maps mrpt-opengl mrpt-viz ];
+  buildInputs = [ cmake ];
+  propagatedBuildInputs = [ mola-kernel mrpt-gui mrpt-maps mrpt-opengl mrpt-viz ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mola-kernel mrpt-gui mrpt-maps mrpt-opengl mrpt-viz ];
-  rosExecDepends = [ mola-kernel mrpt-gui mrpt-maps mrpt-opengl mrpt-viz ];
+  passthru.rosExecDepends = [ mola-kernel mrpt-gui mrpt-maps mrpt-opengl mrpt-viz ];
 
   meta = {
     description = "GUI for MOLA";

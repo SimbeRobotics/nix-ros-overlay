@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake laser-geometry nav2-costmap-2d nav2-msgs nav2-voxel-grid pluginlib rclcpp sensor-msgs ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ laser-geometry nav2-costmap-2d nav2-msgs nav2-voxel-grid pluginlib rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ laser-geometry nav2-costmap-2d nav2-msgs nav2-voxel-grid pluginlib rclcpp sensor-msgs ];
-  rosExecDepends = [ laser-geometry nav2-costmap-2d nav2-msgs nav2-voxel-grid pluginlib rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ laser-geometry nav2-costmap-2d nav2-msgs nav2-voxel-grid pluginlib rclcpp sensor-msgs ];
 
   meta = {
     description = "include

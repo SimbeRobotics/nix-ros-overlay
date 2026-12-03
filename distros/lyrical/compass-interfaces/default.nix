@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gen-version-h cras-cpp-common rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-gen-version-h rosidl-default-generators ];
   checkInputs = [ ament-cmake-gtest cras-lint ];
+  propagatedBuildInputs = [ cras-cpp-common std-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gen-version-h rosidl-default-generators ];
-  rosBuildExportDepends = [ cras-cpp-common std-msgs ];
-  rosExecDepends = [ cras-cpp-common rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ cras-cpp-common rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "Messages related to compass";

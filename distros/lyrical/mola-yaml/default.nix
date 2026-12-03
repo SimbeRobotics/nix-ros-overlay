@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mola-common mrpt-containers mrpt-system ];
+  buildInputs = [ cmake ];
+  propagatedBuildInputs = [ mola-common mrpt-containers mrpt-system ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mola-common mrpt-containers mrpt-system ];
-  rosExecDepends = [ mola-common mrpt-containers mrpt-system ];
+  passthru.rosExecDepends = [ mola-common mrpt-containers mrpt-system ];
 
   meta = {
     description = "YAML helper library common to MOLA modules";

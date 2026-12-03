@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pluginlib rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-cppcheck ament-cmake-cpplint ament-cmake-gtest ament-cmake-uncrustify ament-cmake-xmllint ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost pluginlib rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ pluginlib rclcpp ];
-  rosExecDepends = [ pluginlib rclcpp ];
+  passthru.rosExecDepends = [ pluginlib rclcpp ];
 
   meta = {
     description = "This library provides a standardized interface for processing data as a sequence

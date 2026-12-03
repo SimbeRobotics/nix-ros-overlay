@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake mocap4r2-control mocap4r2-interfaces rclcpp rclcpp-components ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ mocap4r2-control mocap4r2-interfaces rclcpp rclcpp-components ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ mocap4r2-control mocap4r2-interfaces rclcpp rclcpp-components ];
-  rosExecDepends = [ launch launch-ros launch-yaml mocap4r2-control mocap4r2-interfaces mocap4r2-marker-viz rclcpp rclcpp-components ];
+  passthru.rosExecDepends = [ launch launch-ros launch-yaml mocap4r2-control mocap4r2-interfaces mocap4r2-marker-viz rclcpp rclcpp-components ];
 
   meta = {
     description = "MOCAP4ROS2 driver for OptiTrack (Motive), with an open NatNet 3.0-4.x implementation and a NatNet simulator";

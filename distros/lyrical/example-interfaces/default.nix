@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake rosidl-default-generators ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosExecDepends = [ rosidl-default-runtime ];
+  passthru.rosExecDepends = [ rosidl-default-runtime ];
 
   meta = {
     description = "Contains message and service definitions used by the examples.";

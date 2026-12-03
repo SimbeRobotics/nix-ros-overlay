@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs rosidl-default-generators ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ geometry-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ geometry-msgs ];
-  rosExecDepends = [ geometry-msgs rosidl-default-runtime ];
+  passthru.rosExecDepends = [ geometry-msgs rosidl-default-runtime ];
 
   meta = {
     description = "marti_sensor_msgs";

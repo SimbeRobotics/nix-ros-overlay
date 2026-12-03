@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ dynamixel-workbench-toolbox ];
+  passthru.rosExecDepends = [ dynamixel-workbench-toolbox ];
 
   meta = {
     description = "Dynamixel-Workbench is dynamixel solution for ROS.

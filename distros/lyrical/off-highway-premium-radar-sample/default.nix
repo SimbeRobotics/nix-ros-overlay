@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake asio-cmake-module diagnostic-updater io-context off-highway-premium-radar-sample-msgs pcl-conversions rclcpp rclcpp-components sensor-msgs std-msgs tf2 tf2-geometry-msgs ];
+  buildInputs = [ ament-cmake asio-cmake-module pcl-conversions ];
   checkInputs = [ ament-cmake-ros ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ asio pcl ];
+  propagatedBuildInputs = [ asio diagnostic-updater io-context off-highway-premium-radar-sample-msgs pcl rclcpp rclcpp-components sensor-msgs std-msgs tf2 tf2-geometry-msgs ];
   nativeBuildInputs = [ ament-cmake asio-cmake-module ];
-  rosBuildExportDepends = [ diagnostic-updater io-context off-highway-premium-radar-sample-msgs rclcpp rclcpp-components sensor-msgs std-msgs tf2 tf2-geometry-msgs ];
-  rosExecDepends = [ diagnostic-updater io-context off-highway-premium-radar-sample-msgs rclcpp rclcpp-components sensor-msgs std-msgs tf2 tf2-geometry-msgs ];
+  passthru.rosExecDepends = [ diagnostic-updater io-context off-highway-premium-radar-sample-msgs rclcpp rclcpp-components sensor-msgs std-msgs tf2 tf2-geometry-msgs ];
 
   meta = {
     description = "The off_highway_premium_radar_sample package";

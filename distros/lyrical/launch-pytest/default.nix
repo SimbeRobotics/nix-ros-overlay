@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint ];
   propagatedBuildInputs = [ python3Packages.osrf-pycommon python3Packages.pytest ];
-  rosExecDepends = [ ament-index-python launch launch-testing ];
+  passthru.rosExecDepends = [ ament-index-python launch launch-testing ];
 
   meta = {
     description = "A package to create tests which involve launch files and multiple processes.";

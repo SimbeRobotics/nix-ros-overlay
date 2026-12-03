@@ -14,11 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_python";
-  buildInputs = [ ament-index-python launch launch-ros ];
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 python3Packages.pytest ];
-  propagatedBuildInputs = [ python3Packages.jinja2 python3Packages.pyyaml ];
-  rosBuildExportDepends = [ ament-index-python launch launch-ros ];
-  rosExecDepends = [ ament-index-python launch launch-ros ];
+  propagatedBuildInputs = [ ament-index-python launch launch-ros python3Packages.jinja2 python3Packages.pyyaml ];
+  passthru.rosExecDepends = [ ament-index-python launch launch-ros ];
 
   meta = {
     description = "Utilities for launch files";

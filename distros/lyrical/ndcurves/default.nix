@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake doxygen eigenpy git jrl-cmakemodules pinocchio ];
-  propagatedBuildInputs = [ boost eigen graphviz ];
+  buildInputs = [ cmake doxygen git ];
+  propagatedBuildInputs = [ boost eigen eigenpy graphviz jrl-cmakemodules pinocchio ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ eigenpy jrl-cmakemodules pinocchio ];
-  rosExecDepends = [ ament-cmake eigenpy jrl-cmakemodules pinocchio ];
+  passthru.rosExecDepends = [ ament-cmake eigenpy jrl-cmakemodules pinocchio ];
 
   meta = {
     description = "A template-based Library for creating curves of arbitrary order and dimension";

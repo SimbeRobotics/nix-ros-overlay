@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros cv-bridge diagnostic-updater image-transport message-filters nav-msgs rclcpp rclcpp-components ros-environment rtabmap-conversions rtabmap-msgs sensor-msgs ];
+  buildInputs = [ ament-cmake-ros ros-environment ];
   checkInputs = [ ament-cmake-gtest ];
+  propagatedBuildInputs = [ cv-bridge diagnostic-updater image-transport message-filters nav-msgs rclcpp rclcpp-components rtabmap-conversions rtabmap-msgs sensor-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ cv-bridge diagnostic-updater image-transport message-filters nav-msgs rclcpp rclcpp-components rtabmap-conversions rtabmap-msgs sensor-msgs ];
-  rosExecDepends = [ cv-bridge diagnostic-updater image-transport message-filters nav-msgs rclcpp rclcpp-components rtabmap-conversions rtabmap-msgs sensor-msgs ];
+  passthru.rosExecDepends = [ cv-bridge diagnostic-updater image-transport message-filters nav-msgs rclcpp rclcpp-components rtabmap-conversions rtabmap-msgs sensor-msgs ];
 
   meta = {
     description = "RTAB-Map's synchronization package.";

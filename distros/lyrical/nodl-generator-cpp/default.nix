@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ nodl-schema python3Packages.pytest ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosExecDepends = [ generate-parameter-library generate-parameter-library-py nodl-schema ];
+  passthru.rosExecDepends = [ generate-parameter-library generate-parameter-library-py nodl-schema ];
 
   meta = {
     description = "Generate an rclcpp base-node class from a NoDL document.";

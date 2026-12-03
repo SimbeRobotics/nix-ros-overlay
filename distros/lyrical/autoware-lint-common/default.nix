@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core ament-cmake-export-dependencies ament-cmake-test ];
+  buildInputs = [ ament-cmake-export-dependencies ];
+  propagatedBuildInputs = [ ament-cmake-core ament-cmake-test ];
   nativeBuildInputs = [ ament-cmake-core ament-cmake-export-dependencies ament-cmake-test ];
-  rosBuildExportDepends = [ ament-cmake-core ament-cmake-test ];
-  rosExecDepends = [ ament-cmake-copyright ament-cmake-cppcheck ament-cmake-lint-cmake ament-cmake-xmllint ];
+  passthru.rosExecDepends = [ ament-cmake-copyright ament-cmake-cppcheck ament-cmake-lint-cmake ament-cmake-xmllint ];
 
   meta = {
     description = "The list of commonly used linters in Autoware";

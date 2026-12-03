@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake tlsf ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ tlsf ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ tlsf ];
-  rosExecDepends = [ tlsf ];
+  passthru.rosExecDepends = [ tlsf ];
 
   meta = {
     description = "Replace all the dynamic heap allocation functions by LD_PRELOAD";

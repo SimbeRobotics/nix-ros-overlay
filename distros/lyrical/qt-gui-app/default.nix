@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-index-python qt-gui ];
+  passthru.rosExecDepends = [ ament-index-python qt-gui ];
 
   meta = {
     description = "qt_gui_app provides the main to start an instance of the integrated graphical user interface provided by qt_gui.";

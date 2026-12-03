@@ -14,11 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ diagnostic-updater rclcpp wireless-msgs ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ iw ];
-  rosBuildExportDepends = [ diagnostic-updater rclcpp wireless-msgs ];
-  rosExecDepends = [ diagnostic-updater rclcpp wireless-msgs ];
+  propagatedBuildInputs = [ diagnostic-updater iw rclcpp wireless-msgs ];
+  passthru.rosExecDepends = [ diagnostic-updater rclcpp wireless-msgs ];
 
   meta = {
     description = "A node which publishes connection information about a linux wireless interface.";

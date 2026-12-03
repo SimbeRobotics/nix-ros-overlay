@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs jsk-ros1-ros2-compat ros-environment rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake jsk-ros1-ros2-compat ros-environment rosidl-default-generators ];
   checkInputs = [ launch-ros launch-testing launch-testing-ament-cmake ];
+  propagatedBuildInputs = [ geometry-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake jsk-ros1-ros2-compat ros-environment rosidl-default-generators ];
-  rosBuildExportDepends = [ geometry-msgs std-msgs ];
-  rosExecDepends = [ geometry-msgs jsk-ros1-ros2-compat rclpy rosidl-default-runtime std-msgs tf-transformations tf2-ros tf2-ros-py ];
+  passthru.rosExecDepends = [ geometry-msgs jsk-ros1-ros2-compat rclpy rosidl-default-runtime std-msgs tf-transformations tf2-ros tf2-ros-py ];
 
   meta = {
     description = "dynamically set the tf trensformation";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gen-version-h angles cras-cpp-common geometry-msgs rclcpp sensor-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-gen-version-h ];
   checkInputs = [ ament-cmake-gtest cras-lint ];
-  propagatedBuildInputs = [ geographiclib ];
+  propagatedBuildInputs = [ angles cras-cpp-common geographiclib geometry-msgs rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gen-version-h ];
-  rosBuildExportDepends = [ angles cras-cpp-common geometry-msgs rclcpp sensor-msgs ];
-  rosExecDepends = [ angles cras-cpp-common geometry-msgs rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ angles cras-cpp-common geometry-msgs rclcpp sensor-msgs ];
 
   meta = {
     description = "World Magnetic Model ROS API.";

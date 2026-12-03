@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint ];
   propagatedBuildInputs = [ python3Packages.natsort ];
-  rosExecDepends = [ marti-introspection-msgs rcl-interfaces rclpy ros2cli ros2node ros2param ros2topic ];
+  passthru.rosExecDepends = [ marti-introspection-msgs rcl-interfaces rclpy ros2cli ros2node ros2param ros2topic ];
 
   meta = {
     description = "Command line tools for introspecting ROS systems";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python ament-cmake-ros diagnostic-msgs rclcpp rclpy std-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-python ament-cmake-ros ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common launch launch-testing launch-testing-ros python3Packages.pytest rclcpp-lifecycle ];
+  propagatedBuildInputs = [ diagnostic-msgs rclcpp rclpy std-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ament-cmake-ros ];
-  rosBuildExportDepends = [ diagnostic-msgs rclcpp rclpy std-msgs ];
-  rosExecDepends = [ diagnostic-msgs rclcpp rclpy std-msgs ];
+  passthru.rosExecDepends = [ diagnostic-msgs rclcpp rclpy std-msgs ];
 
   meta = {
     description = "Update and publish diagnostic information.";

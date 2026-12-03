@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto rclpy ];
+  buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common launch xacro ];
+  propagatedBuildInputs = [ rclpy ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ rclpy ];
-  rosExecDepends = [ rclpy urdfdom ];
+  passthru.rosExecDepends = [ rclpy urdfdom ];
 
   meta = {
     description = "The urdf_test package";

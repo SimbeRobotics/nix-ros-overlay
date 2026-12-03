@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake rosidl-default-generators ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ action-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ action-msgs ];
-  rosExecDepends = [ action-msgs rosidl-default-runtime ];
+  passthru.rosExecDepends = [ action-msgs rosidl-default-runtime ];
 
   meta = {
     description = "Messages around the UR Dashboard server.";

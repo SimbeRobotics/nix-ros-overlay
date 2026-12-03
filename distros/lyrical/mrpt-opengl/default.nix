@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mrpt-img mrpt-poses mrpt-viz python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ libGL libGLU libglvnd ];
+  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ libGL libGLU libglvnd mrpt-img mrpt-poses mrpt-viz ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-img mrpt-poses mrpt-viz ];
-  rosExecDepends = [ mrpt-img mrpt-poses mrpt-viz ];
+  passthru.rosExecDepends = [ mrpt-img mrpt-poses mrpt-viz ];
 
   meta = {
     description = "The MRPT C++ library mrpt_opengl";

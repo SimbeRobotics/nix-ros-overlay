@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common roboplan-core ];
+  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
+  propagatedBuildInputs = [ roboplan-common roboplan-core ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ roboplan-common roboplan-core ];
-  rosExecDepends = [ roboplan-common roboplan-core ];
+  passthru.rosExecDepends = [ roboplan-common roboplan-core ];
 
   meta = {
     description = "Simple inverse kinematics solver for RoboPlan.";

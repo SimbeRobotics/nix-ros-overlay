@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen3-cmake-module rmf-utils ];
+  buildInputs = [ cmake ];
   checkInputs = [ ament-cmake-catch2 ament-cmake-uncrustify ];
-  propagatedBuildInputs = [ eigen libccd ];
+  propagatedBuildInputs = [ eigen eigen3-cmake-module libccd rmf-utils ];
   nativeBuildInputs = [ cmake eigen3-cmake-module ];
-  rosBuildExportDepends = [ eigen3-cmake-module rmf-utils ];
 
   meta = {
     description = "Package for managing traffic in the Robotics Middleware Framework";

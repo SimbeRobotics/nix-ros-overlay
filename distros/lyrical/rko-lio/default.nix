@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs nav-msgs point-cloud-interfaces point-cloud-transport rclcpp rclcpp-components rosbag2-cpp rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros ];
-  propagatedBuildInputs = [ eigen onetbb robin-map spdlog ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ eigen geometry-msgs nav-msgs onetbb point-cloud-interfaces point-cloud-transport rclcpp rclcpp-components robin-map rosbag2-cpp rosbag2-storage sensor-msgs sophus spdlog std-msgs tf2 tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ geometry-msgs nav-msgs point-cloud-interfaces point-cloud-transport rclcpp rclcpp-components rosbag2-cpp rosbag2-storage sensor-msgs sophus std-msgs tf2 tf2-ros ];
-  rosExecDepends = [ geometry-msgs nav-msgs point-cloud-interfaces point-cloud-transport rclcpp rclcpp-components rclpy rosbag2-cpp rosbag2-py rosbag2-storage rosidl-runtime-py sensor-msgs sophus std-msgs tf2 tf2-ros tf2-ros-py ];
+  passthru.rosExecDepends = [ geometry-msgs nav-msgs point-cloud-interfaces point-cloud-transport rclcpp rclcpp-components rclpy rosbag2-cpp rosbag2-py rosbag2-storage rosidl-runtime-py sensor-msgs sophus std-msgs tf2 tf2-ros tf2-ros-py ];
 
   meta = {
     description = "A Robust Approach for LiDAR-Inertial Odometry Without Sensor-Specific Modelling";

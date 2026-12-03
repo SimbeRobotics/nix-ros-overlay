@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake rmf-battery rmf-utils ];
+  buildInputs = [ cmake ];
   checkInputs = [ ament-cmake-catch2 ];
-  propagatedBuildInputs = [ eigen nlohmann_json ];
+  propagatedBuildInputs = [ eigen nlohmann_json rmf-battery rmf-utils ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ rmf-battery rmf-utils ];
-  rosExecDepends = [ rmf-battery rmf-utils ];
+  passthru.rosExecDepends = [ rmf-battery rmf-utils ];
 
   meta = {
     description = "Package for managing tasks in the Robotics Middleware Framework";

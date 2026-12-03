@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ros-gz-bridge ros-gz-image ros-gz-sim ros-gz-sim-demos ];
+  passthru.rosExecDepends = [ ros-gz-bridge ros-gz-image ros-gz-sim ros-gz-sim-demos ];
 
   meta = {
     description = "Meta-package containing interfaces for using ROS 2 with <a href=\"https://gazebosim.org\">Gazebo</a> simulation.";

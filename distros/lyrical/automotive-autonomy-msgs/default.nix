@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ros-environment ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ automotive-navigation-msgs automotive-platform-msgs ];
+  passthru.rosExecDepends = [ automotive-navigation-msgs automotive-platform-msgs ];
 
   meta = {
     description = "Messages for vehicle automation";

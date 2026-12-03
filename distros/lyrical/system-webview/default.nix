@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp rclcpp rosbridge-server ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ httplib pkg-config ];
+  propagatedBuildInputs = [ ament-index-cpp httplib pkg-config rclcpp rosbridge-server ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp rclcpp rosbridge-server ];
-  rosExecDepends = [ ament-index-cpp rclcpp rosbridge-server ];
+  passthru.rosExecDepends = [ ament-index-cpp rclcpp rosbridge-server ];
 
   meta = {
     description = "Real-time web-based system webview for ROS 2 — CPU, memory, swap, load average, and /rosout log viewer";

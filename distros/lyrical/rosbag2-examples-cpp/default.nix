@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake example-interfaces rclcpp rosbag2-compression rosbag2-cpp rosbag2-transport ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ example-interfaces rclcpp rosbag2-compression rosbag2-cpp rosbag2-transport ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ example-interfaces rclcpp rosbag2-compression rosbag2-cpp rosbag2-transport ];
-  rosExecDepends = [ example-interfaces rclcpp rosbag2-compression rosbag2-cpp rosbag2-transport ];
+  passthru.rosExecDepends = [ example-interfaces rclcpp rosbag2-compression rosbag2-cpp rosbag2-transport ];
 
   meta = {
     description = "rosbag2 C++ API tutorials and examples";

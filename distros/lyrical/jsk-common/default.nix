@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ros-environment ];
   nativeBuildInputs = [ ament-cmake ros-environment ];
-  rosExecDepends = [ audio-video-recorder dynamic-tf-publisher image-view2 jsk-rosbag-tools jsk-tools jsk-topic-tools ];
+  passthru.rosExecDepends = [ audio-video-recorder dynamic-tf-publisher image-view2 jsk-rosbag-tools jsk-tools jsk-topic-tools ];
 
   meta = {
     description = "<p>Metapackage that contains commonly used toolset for jsk-ros-pkg</p>";

@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ camera-calibration-parsers camera-info-manager image-transport ];
+  passthru.rosExecDepends = [ camera-calibration-parsers camera-info-manager image-transport ];
 
   meta = {
     description = "Common code for working with images in ROS.";

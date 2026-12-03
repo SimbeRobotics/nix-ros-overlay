@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-flake8 ament-cmake-gtest ament-cmake-pytest launch-testing-ament-cmake python3Packages.pytest rclpy rmw-fastrtps-cpp std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ament-cmake-test domain-coordinator ];
+  passthru.rosExecDepends = [ ament-cmake-test domain-coordinator ];
 
   meta = {
     description = "Shared CMake modules for ros2_medkit packages (multi-distro compat, ccache, linting)";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ launch phidgets-analog-inputs phidgets-digital-inputs phidgets-digital-outputs ];
+  passthru.rosExecDepends = [ launch phidgets-analog-inputs phidgets-digital-inputs phidgets-digital-outputs ];
 
   meta = {
     description = "Driver for the Phidgets InterfaceKit devices";

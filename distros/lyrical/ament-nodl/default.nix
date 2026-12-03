@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-pytest python3Packages.pytest ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ launch launch-ros launch-testing launch-testing-ament-cmake ros2nodl ];
+  passthru.rosExecDepends = [ launch launch-ros launch-testing launch-testing-ament-cmake ros2nodl ];
 
   meta = {
     description = "CMake integration for NoDL features, such as ament index registration and test target creation.";

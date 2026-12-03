@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ros-base ros-gz-bridge ros-gz-image ros-gz-interfaces ros-gz-sim ];
+  passthru.rosExecDepends = [ ros-base ros-gz-bridge ros-gz-image ros-gz-interfaces ros-gz-sim ];
 
   meta = {
     description = "A package which extends 'ros_base' and includes simulation packages.";

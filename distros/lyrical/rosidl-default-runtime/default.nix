@@ -16,9 +16,9 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rosidl-core-runtime ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rosidl-core-runtime ];
-  rosExecDepends = [ action-msgs service-msgs ];
+  passthru.rosExecDepends = [ action-msgs service-msgs ];
 
   meta = {
     description = "A configuration package defining the runtime for the ROS interfaces.";

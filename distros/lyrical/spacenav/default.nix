@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs rclcpp rclcpp-components sensor-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ libspnav libx11 spacenavd ];
+  propagatedBuildInputs = [ geometry-msgs libspnav libx11 rclcpp rclcpp-components sensor-msgs spacenavd ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ geometry-msgs rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ geometry-msgs rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ geometry-msgs rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "ROS interface to the 3Dconnexion SpaceNavigator 6DOF joystick.";

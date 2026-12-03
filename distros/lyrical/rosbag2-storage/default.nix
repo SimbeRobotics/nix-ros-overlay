@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pluginlib rclcpp rcutils rmw yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gmock ament-cmake-gtest ament-lint-auto ament-lint-common rosbag2-test-common ];
+  propagatedBuildInputs = [ pluginlib rclcpp rcutils rmw yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ pluginlib rclcpp rcutils rmw yaml-cpp-vendor ];
-  rosExecDepends = [ pluginlib rclcpp rcutils rmw yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ pluginlib rclcpp rcutils rmw yaml-cpp-vendor ];
 
   meta = {
     description = "ROS2 independent storage format to store serialized ROS2 messages";

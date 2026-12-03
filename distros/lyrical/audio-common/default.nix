@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ audio-capture audio-common-msgs audio-play sound-play sound-play-msgs ];
+  passthru.rosExecDepends = [ audio-capture audio-common-msgs audio-play sound-play sound-play-msgs ];
 
   meta = {
     description = "Common code for working with audio in ROS";

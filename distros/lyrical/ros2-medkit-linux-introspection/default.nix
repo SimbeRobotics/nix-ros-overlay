@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake pkg-config ros2-medkit-cmake ros2-medkit-gateway ];
+  buildInputs = [ ament-cmake pkg-config ros2-medkit-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ];
-  propagatedBuildInputs = [ nlohmann_json systemd ];
+  propagatedBuildInputs = [ nlohmann_json ros2-medkit-gateway systemd ];
   nativeBuildInputs = [ ament-cmake pkg-config ros2-medkit-cmake ];
-  rosBuildExportDepends = [ ros2-medkit-gateway ];
-  rosExecDepends = [ ros2-medkit-gateway ];
+  passthru.rosExecDepends = [ ros2-medkit-gateway ];
 
   meta = {
     description = "Linux introspection plugins for ros2_medkit gateway - procfs, systemd, and container";

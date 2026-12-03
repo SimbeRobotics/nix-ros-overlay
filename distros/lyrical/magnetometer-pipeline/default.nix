@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gen-version-h ament-cmake-python cras-cpp-common eigen message-filters pluginlib rclcpp rclcpp-components sensor-msgs tf2-eigen ];
+  buildInputs = [ ament-cmake ament-cmake-gen-version-h ament-cmake-python eigen ];
   checkInputs = [ ament-cmake-gtest ament-cmake-ros cras-lint ];
-  propagatedBuildInputs = [ python3Packages.numpy ];
+  propagatedBuildInputs = [ cras-cpp-common message-filters pluginlib python3Packages.numpy rclcpp rclcpp-components sensor-msgs tf2-eigen ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gen-version-h ament-cmake-python ];
-  rosBuildExportDepends = [ cras-cpp-common message-filters pluginlib rclcpp rclcpp-components sensor-msgs tf2-eigen ];
-  rosExecDepends = [ cras-cpp-common message-filters pluginlib rclcpp rclcpp-components rclpy sensor-msgs std-msgs std-srvs tf2-eigen ];
+  passthru.rosExecDepends = [ cras-cpp-common message-filters pluginlib rclcpp rclcpp-components rclpy sensor-msgs std-msgs std-srvs tf2-eigen ];
 
   meta = {
     description = "Calibration and removing of magnetometer bias.";

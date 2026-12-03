@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-lint-cmake ament-cmake-xmllint ament-lint-auto ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ robot-state-publisher xacro ];
+  passthru.rosExecDepends = [ robot-state-publisher xacro ];
 
   meta = {
     description = "URDF Description package for Leo Rover";

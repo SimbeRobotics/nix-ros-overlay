@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "cmake";
   buildInputs = [ cmake ];
   nativeBuildInputs = [ cmake ];
-  rosExecDepends = [ ament-cmake ];
+  passthru.rosExecDepends = [ ament-cmake ];
 
   meta = {
     description = "The VRPN is a library and set of servers that interfaces with virtual-reality systems, such as VICON, OptiTrack, and others.";

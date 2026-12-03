@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake audio-common-msgs jsk-ros1-ros2-compat message-filters rclcpp ros-environment sensor-msgs ];
-  propagatedBuildInputs = [ boost gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-ugly gst_all_1.gstreamer ];
+  buildInputs = [ ament-cmake ros-environment ];
+  propagatedBuildInputs = [ audio-common-msgs boost gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-ugly gst_all_1.gstreamer jsk-ros1-ros2-compat message-filters rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ros-environment ];
-  rosBuildExportDepends = [ audio-common-msgs jsk-ros1-ros2-compat message-filters rclcpp sensor-msgs ];
-  rosExecDepends = [ audio-common-msgs jsk-ros1-ros2-compat message-filters rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ audio-common-msgs jsk-ros1-ros2-compat message-filters rclcpp sensor-msgs ];
 
   meta = {
     description = "ROS package for recording image and audio synchronously";

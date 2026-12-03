@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp rclcpp rosbag2-cpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest geometry-msgs sensor-msgs ];
-  propagatedBuildInputs = [ rapidjson ];
+  propagatedBuildInputs = [ ament-index-cpp rapidjson rclcpp rosbag2-cpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp rclcpp rosbag2-cpp ];
-  rosExecDepends = [ ament-index-cpp rclcpp rosbag2-cpp ];
+  passthru.rosExecDepends = [ ament-index-cpp rclcpp rosbag2-cpp ];
 
   meta = {
     description = "Parse any ROS/ROS2 message without compile-time information";

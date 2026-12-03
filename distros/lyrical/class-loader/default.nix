@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake console-bridge-vendor rcpputils ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ console-bridge ];
+  propagatedBuildInputs = [ console-bridge console-bridge-vendor rcpputils ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ console-bridge-vendor rcpputils ];
-  rosExecDepends = [ console-bridge-vendor rcpputils ];
+  passthru.rosExecDepends = [ console-bridge-vendor rcpputils ];
 
   meta = {
     description = "The class_loader package is a ROS-independent package for loading plugins during runtime and the foundation of the higher level ROS \"pluginlib\" library.

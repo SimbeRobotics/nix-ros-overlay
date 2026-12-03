@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-auto cv-bridge rclcpp sensor-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-auto ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ opencv opencv.cxxdev ];
+  propagatedBuildInputs = [ cv-bridge opencv opencv.cxxdev rclcpp sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-auto ];
-  rosBuildExportDepends = [ cv-bridge rclcpp sensor-msgs ];
-  rosExecDepends = [ cv-bridge rclcpp sensor-msgs ];
+  passthru.rosExecDepends = [ cv-bridge rclcpp sensor-msgs ];
 
   meta = {
     description = "A simple node that publishes sensor_msgs/Image messages from a specified video file";

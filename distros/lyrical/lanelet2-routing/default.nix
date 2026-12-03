@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core lanelet2-core lanelet2-traffic-rules mrt-cmake-modules ];
+  buildInputs = [ ament-cmake-core ];
   checkInputs = [ gtest ];
-  propagatedBuildInputs = [ boost ];
+  propagatedBuildInputs = [ boost lanelet2-core lanelet2-traffic-rules mrt-cmake-modules ];
   nativeBuildInputs = [ ament-cmake-core mrt-cmake-modules ];
-  rosBuildExportDepends = [ lanelet2-core lanelet2-traffic-rules mrt-cmake-modules ];
-  rosExecDepends = [ lanelet2-core lanelet2-traffic-rules ];
+  passthru.rosExecDepends = [ lanelet2-core lanelet2-traffic-rules ];
 
   meta = {
     description = "Routing module for lanelet2";

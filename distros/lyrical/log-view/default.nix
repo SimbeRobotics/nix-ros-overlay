@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rcl-interfaces rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ ncurses xclip ];
+  propagatedBuildInputs = [ ncurses rcl-interfaces rclcpp xclip ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rcl-interfaces rclcpp ];
-  rosExecDepends = [ rcl-interfaces rclcpp ];
+  passthru.rosExecDepends = [ rcl-interfaces rclcpp ];
 
   meta = {
     description = "The log_view package provides a ncurses based terminal GUI for

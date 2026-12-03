@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake example-interfaces lifecycle-msgs rclcpp rclcpp-lifecycle ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common launch-testing-ros ros-testing ];
+  propagatedBuildInputs = [ example-interfaces lifecycle-msgs rclcpp rclcpp-lifecycle ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ example-interfaces lifecycle-msgs rclcpp rclcpp-lifecycle ];
-  rosExecDepends = [ example-interfaces lifecycle-msgs rclcpp rclcpp-lifecycle ];
+  passthru.rosExecDepends = [ example-interfaces lifecycle-msgs rclcpp rclcpp-lifecycle ];
 
   meta = {
     description = "Package containing demos for lifecycle implementation";

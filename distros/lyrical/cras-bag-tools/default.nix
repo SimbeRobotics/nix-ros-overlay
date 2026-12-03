@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ cras-lint ];
   propagatedBuildInputs = [ python3Packages.marisa python3Packages.matplotlib python3Packages.tqdm ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ament-cmake-ros ];
-  rosExecDepends = [ builtin-interfaces cv-bridge rclpy rosbag2-py rosidl-runtime-py sensor-msgs tf2-msgs ];
+  passthru.rosExecDepends = [ builtin-interfaces cv-bridge rclpy rosbag2-py rosidl-runtime-py sensor-msgs tf2-msgs ];
 
   meta = {
     description = "Various utilities to work with bag files";

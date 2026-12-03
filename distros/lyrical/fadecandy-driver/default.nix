@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake diagnostic-updater fadecandy-msgs pkg-config rclcpp ];
+  buildInputs = [ ament-cmake pkg-config ];
   checkInputs = [ rclpy ];
-  propagatedBuildInputs = [ libusb1 ];
+  propagatedBuildInputs = [ diagnostic-updater fadecandy-msgs libusb1 rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ diagnostic-updater fadecandy-msgs rclcpp ];
-  rosExecDepends = [ diagnostic-updater fadecandy-msgs rclcpp ];
+  passthru.rosExecDepends = [ diagnostic-updater fadecandy-msgs rclcpp ];
 
   meta = {
     description = "ROS driver for fadecandy LED controllers";

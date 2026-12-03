@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake geometry-msgs moveit-core moveit-ros-planning moveit-ros-planning-interface octomap-msgs python3Packages.pybind11 rclcpp rclpy ];
+  buildInputs = [ ament-cmake python3Packages.pybind11 ];
   checkInputs = [ ament-cmake-pytest python3Packages.pytest ];
+  propagatedBuildInputs = [ geometry-msgs moveit-core moveit-ros-planning moveit-ros-planning-interface octomap-msgs rclcpp rclpy ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ geometry-msgs moveit-core moveit-ros-planning moveit-ros-planning-interface octomap-msgs rclcpp rclpy ];
-  rosExecDepends = [ ament-index-python geometry-msgs moveit-core moveit-ros-planning moveit-ros-planning-interface octomap-msgs rclcpp rclpy ];
+  passthru.rosExecDepends = [ ament-index-python geometry-msgs moveit-core moveit-ros-planning moveit-ros-planning-interface octomap-msgs rclcpp rclpy ];
 
   meta = {
     description = "Python binding for MoveIt 2";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-test ];
-  propagatedBuildInputs = [ bison cbc clp flex ];
+  propagatedBuildInputs = [ bison cbc clp flex rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp ];
-  rosExecDepends = [ rclcpp ];
+  passthru.rosExecDepends = [ rclcpp ];
 
   meta = {
     description = "The POPF package";

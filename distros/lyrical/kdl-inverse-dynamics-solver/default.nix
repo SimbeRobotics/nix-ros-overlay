@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake inverse-dynamics-solver kdl-parser pluginlib rclcpp ];
-  checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ros-testing ];
-  propagatedBuildInputs = [ orocos-kdl ];
+  buildInputs = [ ament-cmake ];
+  checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common rclcpp ros-testing ];
+  propagatedBuildInputs = [ inverse-dynamics-solver kdl-parser orocos-kdl pluginlib rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ inverse-dynamics-solver kdl-parser pluginlib rclcpp ];
-  rosExecDepends = [ inverse-dynamics-solver kdl-parser pluginlib rclcpp ur-description ];
+  passthru.rosExecDepends = [ inverse-dynamics-solver kdl-parser pluginlib rclcpp ur-description ];
 
   meta = {
     description = "A KDL-based library implementing an inverse dynamics solver for simulated robots.";

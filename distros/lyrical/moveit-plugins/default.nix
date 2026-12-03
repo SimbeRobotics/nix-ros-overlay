@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ moveit-simple-controller-manager ];
+  passthru.rosExecDepends = [ moveit-simple-controller-manager ];
 
   meta = {
     description = "Metapackage for MoveIt plugins.";

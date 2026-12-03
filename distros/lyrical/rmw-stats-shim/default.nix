@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosgraph-monitor-msgs rosidl-runtime-cpp rosidl-typesupport-cpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rosgraph-monitor-msgs rosidl-runtime-cpp rosidl-typesupport-cpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rosgraph-monitor-msgs rosidl-runtime-cpp rosidl-typesupport-cpp ];
-  rosExecDepends = [ rosgraph-monitor-msgs rosidl-runtime-cpp rosidl-typesupport-cpp ];
+  passthru.rosExecDepends = [ rosgraph-monitor-msgs rosidl-runtime-cpp rosidl-typesupport-cpp ];
 
   meta = {
     description = "Partial RMW shim library to instrument RMW API calls";

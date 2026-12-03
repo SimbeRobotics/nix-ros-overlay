@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ controller-manager diff-drive-controller easynav-playground-tiago-description force-torque-sensor-broadcaster gz-ros2-control gz-sim-vendor imu-sensor-broadcaster joint-state-broadcaster joint-trajectory-controller launch launch-ros launch-yaml robot-state-publisher ros-gz-bridge ros-gz-sim xacro ];
+  passthru.rosExecDepends = [ controller-manager diff-drive-controller easynav-playground-tiago-description force-torque-sensor-broadcaster gz-ros2-control gz-sim-vendor imu-sensor-broadcaster joint-state-broadcaster joint-trajectory-controller launch launch-ros launch-yaml robot-state-publisher ros-gz-bridge ros-gz-sim xacro ];
 
   meta = {
     description = "Gazebo (Harmonic or newer) simulation of TIAGo for the EasyNav playgrounds: the AWS small house world, its maps, and the launchers that spawn TIAGo with its controllers and the ROS-Gazebo bridge.";

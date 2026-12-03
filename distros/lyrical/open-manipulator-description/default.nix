@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ joint-state-publisher joint-state-publisher-gui robot-state-publisher rviz2 ];
+  passthru.rosExecDepends = [ joint-state-publisher joint-state-publisher-gui robot-state-publisher rviz2 ];
 
   meta = {
     description = "open_manipulator_description ROS 2 package.";

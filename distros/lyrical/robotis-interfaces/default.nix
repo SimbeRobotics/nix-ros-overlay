@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake builtin-interfaces geometry-msgs rosidl-default-generators std-msgs visualization-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ builtin-interfaces geometry-msgs std-msgs visualization-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ builtin-interfaces geometry-msgs std-msgs visualization-msgs ];
-  rosExecDepends = [ builtin-interfaces geometry-msgs rosidl-default-runtime std-msgs visualization-msgs ];
+  passthru.rosExecDepends = [ builtin-interfaces geometry-msgs rosidl-default-runtime std-msgs visualization-msgs ];
 
   meta = {
     description = "Custom interfaces for ROBOTIS Physical AI Lineup.";

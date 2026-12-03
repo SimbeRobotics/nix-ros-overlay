@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python automatika-ros-sugar builtin-interfaces geometry-msgs rosidl-default-generators sensor-msgs std-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-python rosidl-default-generators ];
   checkInputs = [ python3Packages.pytest ];
-  propagatedBuildInputs = [ python3Packages.httpx python3Packages.platformdirs python3Packages.tqdm python3Packages.websockets ];
+  propagatedBuildInputs = [ automatika-ros-sugar builtin-interfaces geometry-msgs python3Packages.httpx python3Packages.platformdirs python3Packages.tqdm python3Packages.websockets sensor-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python rosidl-default-generators ];
-  rosBuildExportDepends = [ automatika-ros-sugar builtin-interfaces geometry-msgs sensor-msgs std-msgs ];
-  rosExecDepends = [ automatika-ros-sugar builtin-interfaces geometry-msgs rosidl-default-runtime sensor-msgs std-msgs ];
+  passthru.rosExecDepends = [ automatika-ros-sugar builtin-interfaces geometry-msgs rosidl-default-runtime sensor-msgs std-msgs ];
 
   meta = {
     description = "agents";

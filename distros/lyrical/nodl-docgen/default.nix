@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.jinja2 python3Packages.pyyaml python3Packages.sphinx ];
-  rosExecDepends = [ nodl-schema ];
+  passthru.rosExecDepends = [ nodl-schema ];
 
   meta = {
     description = "Documentation generation and Sphinx rendering of ROS 2 Node Definition Language (NoDL) documents.";

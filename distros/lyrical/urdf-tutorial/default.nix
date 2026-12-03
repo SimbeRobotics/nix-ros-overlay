@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ urdf-launch ];
+  passthru.rosExecDepends = [ urdf-launch ];
 
   meta = {
     description = "This package contains a number of URDF tutorials.";

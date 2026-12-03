@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ joy-teleop key-teleop teleop-tools-msgs ];
+  passthru.rosExecDepends = [ joy-teleop key-teleop teleop-tools-msgs ];
 
   meta = {
     description = "A set of generic teleoperation tools for any robot.";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ turtlebot3-fake-node turtlebot3-gazebo ];
+  passthru.rosExecDepends = [ turtlebot3-fake-node turtlebot3-gazebo ];
 
   meta = {
     description = "ROS 2 packages for TurtleBot3 simulations";

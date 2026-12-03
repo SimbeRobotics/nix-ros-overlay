@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.pyyaml ];
-  rosExecDepends = [ ament-index-python rclpy sensor-msgs ];
+  passthru.rosExecDepends = [ ament-index-python rclpy sensor-msgs ];
 
   meta = {
     description = "Python interface for camera calibration information.

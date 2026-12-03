@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake gps-msgs rclcpp rclcpp-components sensor-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ];
-  propagatedBuildInputs = [ gpsd pkg-config ];
+  propagatedBuildInputs = [ gps-msgs gpsd pkg-config rclcpp rclcpp-components sensor-msgs ];
   nativeBuildInputs = [ ament-cmake pkg-config ];
-  rosBuildExportDepends = [ gps-msgs rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ gps-msgs rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ gps-msgs rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "connects to a GPSd server and broadcasts GPS fixes 

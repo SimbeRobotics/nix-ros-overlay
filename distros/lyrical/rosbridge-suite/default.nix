@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ rosapi rosbridge-library rosbridge-server ];
+  passthru.rosExecDepends = [ rosapi rosbridge-library rosbridge-server ];
 
   meta = {
     description = "Rosbridge provides a JSON API to ROS functionality for non-ROS programs.

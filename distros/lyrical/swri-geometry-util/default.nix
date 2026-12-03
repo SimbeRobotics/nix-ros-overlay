@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake eigen tf2 ];
+  buildInputs = [ ament-cmake eigen ];
   checkInputs = [ ament-cmake-gtest ];
-  propagatedBuildInputs = [ geos opencv opencv.cxxdev ];
+  propagatedBuildInputs = [ geos opencv opencv.cxxdev tf2 ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ tf2 ];
-  rosExecDepends = [ tf2 ];
+  passthru.rosExecDepends = [ tf2 ];
 
   meta = {
     description = "Commonly used geometry routines, implemented in a ROS friendly package.";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python geometry-msgs rclcpp ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-pytest rclpy std-msgs ];
-  propagatedBuildInputs = [ python3Packages.pybind11 ];
+  propagatedBuildInputs = [ geometry-msgs python3Packages.pybind11 rclcpp ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ geometry-msgs rclcpp ];
-  rosExecDepends = [ geometry-msgs rclcpp ];
+  passthru.rosExecDepends = [ geometry-msgs rclcpp ];
 
   meta = {
     description = "Python binding tools for C++";

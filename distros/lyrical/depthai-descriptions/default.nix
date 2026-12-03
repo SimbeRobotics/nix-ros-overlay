@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ robot-state-publisher xacro ];
+  passthru.rosExecDepends = [ robot-state-publisher xacro ];
 
   meta = {
     description = "The depthai_descriptions package";

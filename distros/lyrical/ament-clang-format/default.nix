@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint python3Packages.pytest ];
   propagatedBuildInputs = [ clang python3Packages.pyyaml ];
-  rosExecDepends = [ ament-lint ];
+  passthru.rosExecDepends = [ ament-lint ];
 
   meta = {
     description = "The ability to check code against style conventions using

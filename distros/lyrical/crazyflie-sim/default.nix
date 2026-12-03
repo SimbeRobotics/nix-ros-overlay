@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python crazyflie-interfaces rclpy ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-pytest ament-copyright ament-flake8 ament-pep257 python3Packages.pytest ];
-  propagatedBuildInputs = [ python3Packages.transforms3d ];
+  propagatedBuildInputs = [ crazyflie-interfaces python3Packages.transforms3d rclpy ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ crazyflie-interfaces rclpy ];
-  rosExecDepends = [ crazyflie-interfaces rclpy ];
+  passthru.rosExecDepends = [ crazyflie-interfaces rclpy ];
 
   meta = {
     description = "Simulator for the Crazyswarm2 ROS stack";

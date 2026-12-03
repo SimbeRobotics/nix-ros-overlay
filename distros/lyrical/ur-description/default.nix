@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-pytest launch-testing-ament-cmake launch-testing-ros urdfdom xacro ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ joint-state-publisher-gui launch launch-ros robot-state-publisher rviz2 urdf xacro ];
+  passthru.rosExecDepends = [ joint-state-publisher-gui launch launch-ros robot-state-publisher rviz2 urdf xacro ];
 
   meta = {
     description = "URDF description for Universal Robots";

@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake doxygen eigenpy eiquadprog git jrl-cmakemodules pinocchio ];
-  propagatedBuildInputs = [ boost graphviz ];
+  buildInputs = [ cmake doxygen git jrl-cmakemodules ];
+  propagatedBuildInputs = [ boost eigenpy eiquadprog graphviz pinocchio ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ eigenpy eiquadprog pinocchio ];
-  rosExecDepends = [ ament-cmake eigenpy eiquadprog pinocchio ];
+  passthru.rosExecDepends = [ ament-cmake eigenpy eiquadprog pinocchio ];
 
   meta = {
     description = "Efficient Task Space Inverse Dynamics (TSID) based on Pinocchio";

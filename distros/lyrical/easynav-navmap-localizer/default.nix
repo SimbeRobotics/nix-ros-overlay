@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common rclcpp-lifecycle std-srvs ];
-  propagatedBuildInputs = [ eigen pcl ];
+  propagatedBuildInputs = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors eigen geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pcl pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
-  rosExecDepends = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
+  passthru.rosExecDepends = [ easynav-bonxai-maps-manager easynav-common easynav-core easynav-localizer easynav-sensors geometry-msgs nav-msgs navmap-core navmap-ros navmap-ros-interfaces pluginlib rclcpp tf2 tf2-geometry-msgs tf2-ros ];
 
   meta = {
     description = "Easy Navigation: nAVmAP Localizer package.";

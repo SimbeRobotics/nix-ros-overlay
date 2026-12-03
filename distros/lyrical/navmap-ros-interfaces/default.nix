@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake builtin-interfaces rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ builtin-interfaces rosidl-default-generators std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ builtin-interfaces rosidl-default-generators std-msgs ];
-  rosExecDepends = [ builtin-interfaces rosidl-default-generators std-msgs ];
+  passthru.rosExecDepends = [ builtin-interfaces rosidl-default-generators std-msgs ];
 
   meta = {
     description = "ROS 2 interfaces for NavMap (messages for visualization and layers)";

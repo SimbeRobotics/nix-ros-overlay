@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake swri-math-util ];
-  propagatedBuildInputs = [ opencv opencv.cxxdev ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ opencv opencv.cxxdev swri-math-util ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ swri-math-util ];
-  rosExecDepends = [ swri-math-util ];
+  passthru.rosExecDepends = [ swri-math-util ];
 
   meta = {
     description = "A package with commonly used OpenCV functionality.";

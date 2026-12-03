@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake example-interfaces rclcpp rclcpp-components std-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ example-interfaces rclcpp rclcpp-components std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ example-interfaces rclcpp rclcpp-components std-msgs ];
-  rosExecDepends = [ example-interfaces rclcpp rclcpp-components std-msgs ];
+  passthru.rosExecDepends = [ example-interfaces rclcpp rclcpp-components std-msgs ];
 
   meta = {
     description = "Example of how to use the rclcpp::WaitSet directly.";

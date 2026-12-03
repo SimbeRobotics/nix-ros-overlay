@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ robstride-driver robstride-examples robstride-ros2-control ];
+  passthru.rosExecDepends = [ robstride-driver robstride-examples robstride-ros2-control ];
 
   meta = {
     description = "Aggregate installation package for the RobStride driver, ros2_control component, and examples.";

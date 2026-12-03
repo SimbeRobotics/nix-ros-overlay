@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake rmf-traffic ];
+  buildInputs = [ cmake ];
+  propagatedBuildInputs = [ rmf-traffic ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ rmf-traffic ];
-  rosExecDepends = [ rmf-traffic ];
+  passthru.rosExecDepends = [ rmf-traffic ];
 
   meta = {
     description = "Examples of how to use the rmf_traffic library";

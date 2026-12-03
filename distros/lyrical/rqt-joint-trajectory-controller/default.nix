@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ launch-testing launch-testing-ros python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.rospkg ];
-  rosExecDepends = [ control-msgs controller-manager-msgs python-qt-binding qt-gui rclpy rqt-gui rqt-gui-py trajectory-msgs urdfdom-py ];
+  passthru.rosExecDepends = [ control-msgs controller-manager-msgs python-qt-binding qt-gui rclpy rqt-gui rqt-gui-py trajectory-msgs urdfdom-py ];
 
   meta = {
     description = "Graphical frontend for interacting with joint_trajectory_controller instances.";

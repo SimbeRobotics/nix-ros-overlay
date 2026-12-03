@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ ament-cmake assimp cmake ffmpeg freeglut freenect glfw3 libGL libGLU libjpeg libpcap libusb1 libxrandr libxxf86vm mrpt-libapps mrpt-libnav opencv opencv.cxxdev openni2 pkg-config python3Packages.pip python3Packages.pybind11 tinyxml-2 udev wxwidgets_3_2 zlib ];
+  buildInputs = [ ament-cmake assimp cmake ffmpeg freeglut freenect glfw3 libGL libGLU libjpeg libpcap libusb1 libxrandr libxxf86vm opencv opencv.cxxdev openni2 pkg-config python3Packages.pip python3Packages.pybind11 tinyxml-2 udev wxwidgets_3_2 zlib ];
+  propagatedBuildInputs = [ mrpt-libapps mrpt-libnav ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-libapps mrpt-libnav ];
-  rosExecDepends = [ mrpt-libapps mrpt-libnav ];
+  passthru.rosExecDepends = [ mrpt-libapps mrpt-libnav ];
 
   meta = {
     description = "Mobile Robot Programming Toolkit (MRPT) applications";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp ];
-  rosExecDepends = [ rclcpp ];
+  passthru.rosExecDepends = [ rclcpp ];
 
   meta = {
     description = "Common Hatchbed C++ utility code for ROS, such registering and handling updates to ros parameters.";

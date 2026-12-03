@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros nav2-costmap-2d pluginlib rclcpp ros-environment visualization-msgs ];
+  buildInputs = [ ament-cmake-ros ros-environment ];
+  propagatedBuildInputs = [ nav2-costmap-2d pluginlib rclcpp visualization-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ nav2-costmap-2d pluginlib rclcpp visualization-msgs ];
-  rosExecDepends = [ nav2-costmap-2d pluginlib rclcpp visualization-msgs ];
+  passthru.rosExecDepends = [ nav2-costmap-2d pluginlib rclcpp visualization-msgs ];
 
   meta = {
     description = "RTAB-Map's costmap plugins.";

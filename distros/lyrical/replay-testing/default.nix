@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ _unresolved_python3-junitparser ament-cmake-pytest geometry-msgs python3Packages.pytest ros2run ros2topic ];
   propagatedBuildInputs = [ python3Packages.boto3 python3Packages.pydantic python3Packages.requests python3Packages.termcolor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ launch rclpy ros2bag rosbag2-py rosbag2-storage-mcap ];
+  passthru.rosExecDepends = [ launch rclpy ros2bag rosbag2-py rosbag2-storage-mcap ];
 
   meta = {
     description = "A testing library and CLI for replaying ROS nodes.";

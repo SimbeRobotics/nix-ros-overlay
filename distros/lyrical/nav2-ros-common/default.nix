@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-index-cpp backward-ros bond bondcpp builtin-interfaces geometry-msgs lifecycle-msgs map-msgs nav-msgs nav2-common nav2-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-lifecycle sensor-msgs std-msgs tf2 tf2-geometry-msgs tf2-ros ];
+  buildInputs = [ ament-cmake nav2-common ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-cmake-ros ament-lint-auto ament-lint-common std-srvs test-msgs ];
+  propagatedBuildInputs = [ ament-index-cpp backward-ros bond bondcpp builtin-interfaces geometry-msgs lifecycle-msgs map-msgs nav-msgs nav2-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-lifecycle sensor-msgs std-msgs tf2 tf2-geometry-msgs tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-index-cpp backward-ros bond bondcpp builtin-interfaces geometry-msgs lifecycle-msgs map-msgs nav-msgs nav2-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-lifecycle sensor-msgs std-msgs tf2 tf2-geometry-msgs tf2-ros ];
-  rosExecDepends = [ ament-index-cpp backward-ros bond bondcpp builtin-interfaces geometry-msgs lifecycle-msgs map-msgs nav-msgs nav2-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-lifecycle sensor-msgs std-msgs tf2 tf2-geometry-msgs tf2-ros ];
+  passthru.rosExecDepends = [ ament-index-cpp backward-ros bond bondcpp builtin-interfaces geometry-msgs lifecycle-msgs map-msgs nav-msgs nav2-msgs pluginlib rcl-interfaces rclcpp rclcpp-action rclcpp-lifecycle sensor-msgs std-msgs tf2 tf2-geometry-msgs tf2-ros ];
 
   meta = {
     description = "Nav2 utilities";

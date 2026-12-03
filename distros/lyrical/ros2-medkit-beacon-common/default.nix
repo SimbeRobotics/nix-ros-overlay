@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp ros2-medkit-cmake ros2-medkit-gateway ros2-medkit-msgs ];
+  buildInputs = [ ament-cmake ros2-medkit-cmake ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ nlohmann_json ];
+  propagatedBuildInputs = [ nlohmann_json rclcpp ros2-medkit-gateway ros2-medkit-msgs ];
   nativeBuildInputs = [ ament-cmake ros2-medkit-cmake ];
-  rosBuildExportDepends = [ rclcpp ros2-medkit-gateway ros2-medkit-msgs ];
-  rosExecDepends = [ rclcpp ros2-medkit-gateway ros2-medkit-msgs ];
+  passthru.rosExecDepends = [ rclcpp ros2-medkit-gateway ros2-medkit-msgs ];
 
   meta = {
     description = "Shared library for ros2_medkit beacon discovery plugins";

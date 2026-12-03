@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-lint-auto ament-lint-common ];
   propagatedBuildInputs = [ python3Packages.numpy ];
-  rosExecDepends = [ apriltag-msgs apriltag-ros geometry-msgs rclpy sensor-msgs tf-transformations tf2-ros ];
+  passthru.rosExecDepends = [ apriltag-msgs apriltag-ros geometry-msgs rclpy sensor-msgs tf-transformations tf2-ros ];
 
   meta = {
     description = "A package that estimates the hitch joint state between a robot and a

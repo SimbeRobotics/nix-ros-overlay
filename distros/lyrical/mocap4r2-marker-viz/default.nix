@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake mocap4r2-interfaces rclcpp rclcpp-components visualization-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ mocap4r2-interfaces rclcpp rclcpp-components visualization-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ mocap4r2-interfaces rclcpp rclcpp-components visualization-msgs ];
-  rosExecDepends = [ launch launch-ros launch-yaml mocap4r2-interfaces rclcpp rclcpp-components rviz2 visualization-msgs ];
+  passthru.rosExecDepends = [ launch launch-ros launch-yaml mocap4r2-interfaces rclcpp rclcpp-components rviz2 visualization-msgs ];
 
   meta = {
     description = "RViz visualization of MOCAP4ROS2 markers, rigid bodies and skeletons";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 ament-xmllint python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.numpy python3Packages.pyyaml ];
-  rosExecDepends = [ geometry-msgs launch launch-ros launch-yaml mocap4r2-interfaces rclpy std-srvs tf2-ros-py ];
+  passthru.rosExecDepends = [ geometry-msgs launch launch-ros launch-yaml mocap4r2-interfaces rclpy std-srvs tf2-ros-py ];
 
   meta = {
     description = "Ground-truth tools of MOCAP4ROS2: online localization error (ATE/RPE) with TUM export, map-mocap frame alignment and marker body calibration";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake ortools-vendor ];
+  buildInputs = [ cmake ];
   checkInputs = [ gtest lcov ];
-  propagatedBuildInputs = [ boost eigen gdal geos git gtest onetbb python3 python3Packages.matplotlib python3Packages.tkinter swig tinyxml-2 ];
+  propagatedBuildInputs = [ boost eigen gdal geos git gtest onetbb ortools-vendor python3 python3Packages.matplotlib python3Packages.tkinter swig tinyxml-2 ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ ortools-vendor ];
-  rosExecDepends = [ ortools-vendor ];
+  passthru.rosExecDepends = [ ortools-vendor ];
 
   meta = {
     description = "Robust and efficient coverage paths for autonomous agricultural vehicles.

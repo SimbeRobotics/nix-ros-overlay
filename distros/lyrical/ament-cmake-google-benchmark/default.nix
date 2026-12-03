@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake-core ament-cmake-export-dependencies ament-cmake-python ];
   nativeBuildInputs = [ ament-cmake-core ament-cmake-export-dependencies ament-cmake-python ];
-  rosExecDepends = [ ament-cmake-test google-benchmark-vendor ];
+  passthru.rosExecDepends = [ ament-cmake-test google-benchmark-vendor ];
 
   meta = {
     description = "The ability to add Google Benchmark tests in the ament buildsystem in CMake.";

@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-vendor-package ];
-  propagatedBuildInputs = [ unzip ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ ament-cmake-vendor-package unzip ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ ament-cmake-vendor-package ];
-  rosExecDepends = [ ament-cmake-vendor-package ];
+  passthru.rosExecDepends = [ ament-cmake-vendor-package ];
 
   meta = {
     description = "Vendor package for the CLIPS rule based production system";

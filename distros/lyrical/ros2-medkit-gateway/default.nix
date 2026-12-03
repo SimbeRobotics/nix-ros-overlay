@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake ament-index-cpp lifecycle-msgs rcl-interfaces rclcpp ros2-medkit-cmake ros2-medkit-fault-detection ros2-medkit-msgs ros2-medkit-serialization rosidl-typesupport-cpp rosidl-typesupport-introspection-cpp sensor-msgs std-msgs std-srvs yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake ros2-medkit-cmake ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-clang-tidy ament-cmake-gtest ament-lint-auto ament-lint-common example-interfaces rclcpp-action ];
-  propagatedBuildInputs = [ httplib nlohmann_json openssl sqlite ];
+  propagatedBuildInputs = [ action-msgs ament-index-cpp httplib lifecycle-msgs nlohmann_json openssl rcl-interfaces rclcpp ros2-medkit-fault-detection ros2-medkit-msgs ros2-medkit-serialization rosidl-typesupport-cpp rosidl-typesupport-introspection-cpp sensor-msgs sqlite std-msgs std-srvs yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ros2-medkit-cmake ];
-  rosBuildExportDepends = [ action-msgs ament-index-cpp lifecycle-msgs rcl-interfaces rclcpp ros2-medkit-fault-detection ros2-medkit-msgs ros2-medkit-serialization rosidl-typesupport-cpp rosidl-typesupport-introspection-cpp sensor-msgs std-msgs std-srvs yaml-cpp-vendor ];
-  rosExecDepends = [ action-msgs ament-index-cpp ament-index-python launch launch-ros lifecycle-msgs rcl-interfaces rclcpp ros2-medkit-action-status-bridge ros2-medkit-diagnostic-bridge ros2-medkit-fault-detection ros2-medkit-fault-manager ros2-medkit-log-bridge ros2-medkit-msgs ros2-medkit-serialization rosidl-parser rosidl-runtime-py rosidl-typesupport-cpp rosidl-typesupport-introspection-cpp sensor-msgs std-msgs std-srvs yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ action-msgs ament-index-cpp ament-index-python launch launch-ros lifecycle-msgs rcl-interfaces rclcpp ros2-medkit-action-status-bridge ros2-medkit-diagnostic-bridge ros2-medkit-fault-detection ros2-medkit-fault-manager ros2-medkit-log-bridge ros2-medkit-msgs ros2-medkit-serialization rosidl-parser rosidl-runtime-py rosidl-typesupport-cpp rosidl-typesupport-introspection-cpp sensor-msgs std-msgs std-srvs yaml-cpp-vendor ];
 
   meta = {
     description = "HTTP gateway for ros2_medkit diagnostics system";

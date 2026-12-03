@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-mypy ament-pep257 python3Packages.pytest ];
   propagatedBuildInputs = [ opencv opencv.cxxdev python3Packages.opencv4 ];
-  rosExecDepends = [ cv-bridge rclpy ros2bag rosbag2-py rosidl-runtime-py ];
+  passthru.rosExecDepends = [ cv-bridge rclpy ros2bag rosbag2-py rosidl-runtime-py ];
 
   meta = {
     description = "Command line tool to create a video from a rosbag recording";

@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-mypy ament-cmake-pytest ament-lint-auto ament-lint-common python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.lark ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ rosidl-adapter ];
+  passthru.rosExecDepends = [ rosidl-adapter ];
 
   meta = {
     description = "The parser for `.idl` ROS interface files.";

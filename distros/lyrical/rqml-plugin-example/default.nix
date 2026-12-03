@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rqml-core ];
-  propagatedBuildInputs = [ qt6.qtdeclarative ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ qt6.qtdeclarative rqml-core ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rqml-core ];
-  rosExecDepends = [ qml6-ros2-plugin rqml-core ];
+  passthru.rosExecDepends = [ qml6-ros2-plugin rqml-core ];
 
   meta = {
     description = "An example plugin for RQml";

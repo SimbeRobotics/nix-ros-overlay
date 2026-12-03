@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mrpt-comms mrpt-maps mrpt-viz python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ ffmpeg libdc1394 libpcap libusb1 openni2 ];
+  buildInputs = [ cmake python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ ffmpeg libdc1394 libpcap libusb1 mrpt-comms mrpt-maps mrpt-viz openni2 ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-comms mrpt-maps mrpt-viz ];
-  rosExecDepends = [ mrpt-comms mrpt-maps mrpt-viz ];
+  passthru.rosExecDepends = [ mrpt-comms mrpt-maps mrpt-viz ];
 
   meta = {
     description = "The MRPT C++ library mrpt_hwdrivers";

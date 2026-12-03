@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python ament-index-python flexbe-core flexbe-msgs launch-ros rclpy ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-pytest ament-copyright ament-flake8 ament-pep257 launch-testing python3Packages.pytest std-msgs ];
+  propagatedBuildInputs = [ ament-index-python flexbe-core flexbe-msgs launch-ros rclpy ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ ament-index-python flexbe-core flexbe-msgs launch-ros rclpy ];
-  rosExecDepends = [ ament-index-python flexbe-core flexbe-msgs launch-ros rclpy ];
+  passthru.rosExecDepends = [ ament-index-python flexbe-core flexbe-msgs launch-ros rclpy ];
 
   meta = {
     description = "flexbe_testing provides a framework for unit testing states.";

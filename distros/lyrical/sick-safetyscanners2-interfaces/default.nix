@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rosidl-default-generators sensor-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ sensor-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ sensor-msgs ];
-  rosExecDepends = [ rosidl-default-runtime sensor-msgs ];
+  passthru.rosExecDepends = [ rosidl-default-runtime sensor-msgs ];
 
   meta = {
     description = "Interfaces for the sick_safetyscanners ros2 driver";

@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mola-common mrpt-poses ];
+  buildInputs = [ cmake ];
+  propagatedBuildInputs = [ mola-common mrpt-poses ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mola-common mrpt-poses ];
-  rosExecDepends = [ mola-common mrpt-poses ];
+  passthru.rosExecDepends = [ mola-common mrpt-poses ];
 
   meta = {
     description = "CLI tools to manipulate trajectory files as a complement to the evo package";

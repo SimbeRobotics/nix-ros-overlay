@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake backward-ros rosidl-default-generators std-msgs ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ backward-ros std-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ backward-ros std-msgs ];
-  rosExecDepends = [ backward-ros rosidl-default-runtime std-msgs ];
+  passthru.rosExecDepends = [ backward-ros rosidl-default-runtime std-msgs ];
 
   meta = {
     description = "Basic message types for two dimensional navigation, extending from geometry_msgs::Pose.";

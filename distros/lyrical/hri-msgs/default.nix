@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto rosidl-default-generators sensor-msgs ];
+  buildInputs = [ ament-cmake-auto rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ sensor-msgs ];
   nativeBuildInputs = [ ament-cmake-auto rosidl-default-generators ];
-  rosBuildExportDepends = [ sensor-msgs ];
-  rosExecDepends = [ rosidl-default-runtime sensor-msgs ];
+  passthru.rosExecDepends = [ rosidl-default-runtime sensor-msgs ];
 
   meta = {
     description = "Messages, services and action definitions useful for Human-Robot Interaction";

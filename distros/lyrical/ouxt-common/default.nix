@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ ouxt-lint-common ];
+  passthru.rosExecDepends = [ ouxt-lint-common ];
 
   meta = {
     description = "common settings for OUXT Polaris ROS2 packages";

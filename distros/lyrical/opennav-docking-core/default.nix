@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake backward-ros geometry-msgs nav2-common nav2-ros-common tf2-ros ];
+  buildInputs = [ ament-cmake nav2-common ];
   checkInputs = [ ament-cmake-ros ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ backward-ros geometry-msgs nav2-ros-common tf2-ros ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ backward-ros geometry-msgs nav2-ros-common tf2-ros ];
-  rosExecDepends = [ backward-ros geometry-msgs nav2-ros-common tf2-ros ];
+  passthru.rosExecDepends = [ backward-ros geometry-msgs nav2-ros-common tf2-ros ];
 
   meta = {
     description = "A set of headers for plugins core to the opennav docking framework";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake rosidl-default-generators ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ action-msgs ];
   nativeBuildInputs = [ ament-cmake rosidl-default-generators ];
-  rosBuildExportDepends = [ action-msgs ];
-  rosExecDepends = [ action-msgs rosidl-default-runtime ];
+  passthru.rosExecDepends = [ action-msgs rosidl-default-runtime ];
 
   meta = {
     description = "The teleop_tools_msgs package";

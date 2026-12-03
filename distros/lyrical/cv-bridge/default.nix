@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros python-cmake-module rclcpp rcpputils sensor-msgs ];
+  buildInputs = [ ament-cmake-ros python-cmake-module ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ boost opencv opencv.cxxdev python3Packages.numpy python3Packages.opencv4 ];
+  propagatedBuildInputs = [ boost opencv opencv.cxxdev python3Packages.numpy python3Packages.opencv4 rclcpp rcpputils sensor-msgs ];
   nativeBuildInputs = [ ament-cmake-ros python-cmake-module ];
-  rosBuildExportDepends = [ rclcpp rcpputils sensor-msgs ];
-  rosExecDepends = [ ament-index-python rclcpp rcpputils sensor-msgs ];
+  passthru.rosExecDepends = [ ament-index-python rclcpp rcpputils sensor-msgs ];
 
   meta = {
     description = "This contains CvBridge, which converts between ROS2

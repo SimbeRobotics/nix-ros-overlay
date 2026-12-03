@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake rclcpp rclcpp-components sensor-msgs ];
   propagatedBuildInputs = [ boost ];
   nativeBuildInputs = [ ament-cmake boost rclcpp rclcpp-components sensor-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components sensor-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components sensor-msgs ];
 
   meta = {
     description = "Lyrical RPLIDAR C1 ROS 2 wrapper for LGDXRobot2";

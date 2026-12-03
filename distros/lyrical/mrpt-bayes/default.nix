@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mrpt-common mrpt-config mrpt-math python3 python3Packages.pybind11 ];
+  buildInputs = [ cmake eigen python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ mrpt-common mrpt-config mrpt-math ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-common mrpt-config mrpt-math ];
-  rosExecDepends = [ mrpt-common mrpt-config mrpt-math ];
+  passthru.rosExecDepends = [ mrpt-common mrpt-config mrpt-math ];
 
   meta = {
     description = "The MRPT C++ library mrpt_bayes";

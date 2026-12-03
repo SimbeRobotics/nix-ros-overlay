@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ gps-msgs gps-tools gpsd-client ];
+  passthru.rosExecDepends = [ gps-msgs gps-tools gpsd-client ];
 
   meta = {
     description = "gps_umd metapackage";

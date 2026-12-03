@@ -15,7 +15,7 @@ buildRosPackage {
 
   buildType = "ament_python";
   propagatedBuildInputs = [ python3Packages.lxml python3Packages.pyyaml ];
-  rosExecDepends = [ rclpy ];
+  passthru.rosExecDepends = [ rclpy ];
 
   meta = {
     description = "Python implementation of the URDF parser.";

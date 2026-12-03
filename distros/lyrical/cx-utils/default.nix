@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake clips-vendor rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ fmt spdlog ];
+  propagatedBuildInputs = [ clips-vendor fmt rclcpp spdlog ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ clips-vendor rclcpp ];
-  rosExecDepends = [ clips-vendor rclcpp ];
+  passthru.rosExecDepends = [ clips-vendor rclcpp ];
 
   meta = {
     description = "Utilities for the ROS2 CLIPS-Executive";

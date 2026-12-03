@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake nlohmann_json rosidlcpp-parser ];
+  buildInputs = [ ament-cmake nlohmann_json ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ fmt ];
+  propagatedBuildInputs = [ fmt rosidlcpp-parser ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rosidlcpp-parser ];
-  rosExecDepends = [ rosidlcpp-parser ];
+  passthru.rosExecDepends = [ rosidlcpp-parser ];
 
   meta = {
     description = "This package provides the basis for all rosidlcpp generators";

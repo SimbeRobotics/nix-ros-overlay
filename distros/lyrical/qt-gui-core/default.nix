@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ qt-dotgraph qt-gui qt-gui-app qt-gui-cpp qt-gui-py-common ];
+  passthru.rosExecDepends = [ qt-dotgraph qt-gui qt-gui-app qt-gui-cpp qt-gui-py-common ];
 
   meta = {
     description = "Integration of the ROS package system and ROS-specific plugins for a Qt-based GUI.";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake dynamixel-sdk eigen3-cmake-module yaml-cpp-vendor ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen yaml-cpp ];
+  propagatedBuildInputs = [ dynamixel-sdk eigen eigen3-cmake-module yaml-cpp yaml-cpp-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ dynamixel-sdk eigen3-cmake-module yaml-cpp-vendor ];
-  rosExecDepends = [ dynamixel-sdk eigen3-cmake-module yaml-cpp-vendor ];
+  passthru.rosExecDepends = [ dynamixel-sdk eigen3-cmake-module yaml-cpp-vendor ];
 
   meta = {
     description = "RT Manipulators C++ Library";

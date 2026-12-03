@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-lint-auto ament-lint-common launch-testing-ament-cmake robot-state-publisher urdf-test ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosExecDepends = [ launch launch-pal launch-param-builder launch-ros xacro ];
+  passthru.rosExecDepends = [ launch launch-pal launch-param-builder launch-ros xacro ];
 
   meta = {
     description = "This package contains a parametric kinematic description of humans. 

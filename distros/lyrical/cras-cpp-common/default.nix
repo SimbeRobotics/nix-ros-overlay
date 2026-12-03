@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gen-version-h backward-ros builtin-interfaces filters geometry-msgs image-transport point-cloud-transport rcl rclcpp rclcpp-components rcutils rmw sensor-msgs tf2 tf2-eigen tf2-geometry-msgs urdf ];
-  checkInputs = [ ament-cmake-gtest ament-cmake-ros compressed-image-transport cras-lint point-cloud-interfaces std-msgs zstd-point-cloud-transport ];
-  propagatedBuildInputs = [ boost eigen fmt tl-expected-nixpkgs ];
+  buildInputs = [ ament-cmake ament-cmake-gen-version-h ];
+  checkInputs = [ ament-cmake-gtest ament-cmake-ros compressed-image-transport cras-lint point-cloud-interfaces std-msgs tf2 zstd-point-cloud-transport ];
+  propagatedBuildInputs = [ backward-ros boost builtin-interfaces eigen filters fmt geometry-msgs image-transport point-cloud-transport rcl rclcpp rclcpp-components rcutils rmw sensor-msgs tf2 tf2-eigen tf2-geometry-msgs tl-expected-nixpkgs urdf ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gen-version-h ];
-  rosBuildExportDepends = [ backward-ros builtin-interfaces filters geometry-msgs image-transport point-cloud-transport rcl rclcpp rclcpp-components rcutils rmw sensor-msgs tf2 tf2-eigen tf2-geometry-msgs urdf ];
-  rosExecDepends = [ backward-ros builtin-interfaces filters geometry-msgs image-transport point-cloud-transport rcl rclcpp rclcpp-components rcutils rmw sensor-msgs tf2 tf2-eigen tf2-geometry-msgs urdf ];
+  passthru.rosExecDepends = [ backward-ros builtin-interfaces filters geometry-msgs image-transport point-cloud-transport rcl rclcpp rclcpp-components rcutils rmw sensor-msgs tf2 tf2-eigen tf2-geometry-msgs urdf ];
 
   meta = {
     description = "A Czech-army knife for ROS code written in C++.";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python ament-index-python ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ];
-  propagatedBuildInputs = [ python3Packages.pyyaml ];
+  propagatedBuildInputs = [ ament-index-python python3Packages.pyyaml ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ ament-index-python ];
-  rosExecDepends = [ ament-index-python ];
+  passthru.rosExecDepends = [ ament-index-python ];
 
   meta = {
     description = "Xacro (XML Macros)

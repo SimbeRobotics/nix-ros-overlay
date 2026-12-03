@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ cmake doxygen git jrl-cmakemodules ];
   propagatedBuildInputs = [ boost eigen graphviz ];
   nativeBuildInputs = [ cmake ];
-  rosExecDepends = [ ament-cmake ];
+  passthru.rosExecDepends = [ ament-cmake ];
 
   meta = {
     description = "Eiquadprog a QP solver using active sets";

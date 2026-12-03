@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros diagnostic-updater rclcpp rclcpp-components tf2-ros velodyne-msgs ];
+  buildInputs = [ ament-cmake-ros ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ libpcap ];
+  propagatedBuildInputs = [ diagnostic-updater libpcap rclcpp rclcpp-components tf2-ros velodyne-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ diagnostic-updater rclcpp rclcpp-components tf2-ros velodyne-msgs ];
-  rosExecDepends = [ diagnostic-updater rclcpp rclcpp-components tf2-ros velodyne-msgs ];
+  passthru.rosExecDepends = [ diagnostic-updater rclcpp rclcpp-components tf2-ros velodyne-msgs ];
 
   meta = {
     description = "ROS device driver for Velodyne 3D LIDARs.";

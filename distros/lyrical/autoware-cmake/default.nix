@@ -14,10 +14,9 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-lint-auto autoware-lint-common ];
-  nativeBuildInputs = [ ament-cmake-auto ];
-  rosBuildExportDepends = [ ament-cmake-auto ament-lint-auto ros-environment ];
+  propagatedBuildInputs = [ ament-cmake-auto ament-lint-auto ros-environment ];
+  nativeBuildInputs = [ ament-cmake-auto ament-lint-auto ];
 
   meta = {
     description = "CMake scripts for Autoware";

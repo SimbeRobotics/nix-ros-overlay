@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake eigen mola-common mrpt-math mrpt-poses ];
-  propagatedBuildInputs = [ cli11 ];
+  buildInputs = [ cmake eigen ];
+  propagatedBuildInputs = [ cli11 mola-common mrpt-math mrpt-poses ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mola-common mrpt-math mrpt-poses ];
-  rosExecDepends = [ mola-common mrpt-math mrpt-poses ];
+  passthru.rosExecDepends = [ mola-common mrpt-math mrpt-poses ];
 
   meta = {
     description = "CLI tool to evaluate the KITTI odometry bechmark metrics to trajectory files";

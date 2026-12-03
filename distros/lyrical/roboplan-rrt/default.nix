@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python nanoflann-vendor python3 python3Packages.nanobind python3Packages.typing-extensions roboplan-common roboplan-core ];
+  buildInputs = [ ament-cmake ament-cmake-python python3 python3Packages.nanobind python3Packages.typing-extensions ];
   checkInputs = [ ament-cmake-gtest ament-cmake-pytest roboplan-example-models ];
+  propagatedBuildInputs = [ nanoflann-vendor roboplan-common roboplan-core ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ nanoflann-vendor roboplan-common roboplan-core ];
-  rosExecDepends = [ nanoflann-vendor roboplan-common roboplan-core ];
+  passthru.rosExecDepends = [ nanoflann-vendor roboplan-common roboplan-core ];
 
   meta = {
     description = "Rapidly-Exploring Random Tree (RRT) implementation for RoboPlan.";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake tf2 ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen orocos-kdl ];
+  propagatedBuildInputs = [ eigen orocos-kdl tf2 ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ tf2 ];
-  rosExecDepends = [ tf2 ];
+  passthru.rosExecDepends = [ tf2 ];
 
   meta = {
     description = "Conversion functions between:

@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "cmake";
-  buildInputs = [ cmake mrpt-common mrpt-serialization mrpt-system python3 python3Packages.pybind11 ];
-  propagatedBuildInputs = [ zlib zstd ];
+  buildInputs = [ cmake python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ mrpt-common mrpt-serialization mrpt-system zlib zstd ];
   nativeBuildInputs = [ cmake ];
-  rosBuildExportDepends = [ mrpt-common mrpt-serialization mrpt-system ];
-  rosExecDepends = [ mrpt-common mrpt-serialization mrpt-system ];
+  passthru.rosExecDepends = [ mrpt-common mrpt-serialization mrpt-system ];
 
   meta = {
     description = "The MRPT C++ library mrpt_io";

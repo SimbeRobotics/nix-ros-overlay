@@ -18,7 +18,7 @@ buildRosPackage {
   checkInputs = [ action-msgs ament-cmake-mypy example-interfaces launch launch-ros launch-testing-ament-cmake python3Packages.autobahn python3Packages.twisted rcl-interfaces std-srvs ];
   propagatedBuildInputs = [ python3Packages.tornado ];
   nativeBuildInputs = [ ament-cmake-python ament-cmake-ros ];
-  rosExecDepends = [ rclpy rosapi rosbridge-library rosbridge-msgs std-msgs ];
+  passthru.rosExecDepends = [ rclpy rosapi rosbridge-library rosbridge-msgs std-msgs ];
 
   meta = {
     description = "A WebSocket interface to rosbridge.";

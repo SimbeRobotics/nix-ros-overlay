@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto ament-cmake-python boost geometry-msgs jsk-ros1-ros2-compat lifecycle-msgs rclcpp rclcpp-components rclcpp-lifecycle ros-environment std-msgs tf2-eigen tf2-msgs ];
+  buildInputs = [ ament-cmake-auto ament-cmake-python boost ros-environment ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-pytest launch-ros launch-testing launch-testing-ament-cmake ];
-  propagatedBuildInputs = [ python3Packages.numpy python3Packages.opencv4 python3Packages.scipy ];
+  propagatedBuildInputs = [ geometry-msgs jsk-ros1-ros2-compat lifecycle-msgs python3Packages.numpy python3Packages.opencv4 python3Packages.scipy rclcpp rclcpp-components rclcpp-lifecycle std-msgs tf2-eigen tf2-msgs ];
   nativeBuildInputs = [ ament-cmake-auto ros-environment ];
-  rosBuildExportDepends = [ geometry-msgs jsk-ros1-ros2-compat lifecycle-msgs rclcpp rclcpp-components rclcpp-lifecycle std-msgs tf2-eigen tf2-msgs ];
-  rosExecDepends = [ geometry-msgs jsk-ros1-ros2-compat lifecycle-msgs rclcpp rclcpp-components rclcpp-lifecycle rclpy sensor-msgs std-msgs tf2-eigen tf2-msgs ];
+  passthru.rosExecDepends = [ geometry-msgs jsk-ros1-ros2-compat lifecycle-msgs rclcpp rclcpp-components rclcpp-lifecycle rclpy sensor-msgs std-msgs tf2-eigen tf2-msgs ];
 
   meta = {
     description = "jsk_topic_tools";

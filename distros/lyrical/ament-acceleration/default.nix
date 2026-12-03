@@ -14,9 +14,8 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core ];
+  propagatedBuildInputs = [ ament-cmake-core ];
   nativeBuildInputs = [ ament-cmake-core ];
-  rosBuildExportDepends = [ ament-cmake-core ];
 
   meta = {
     description = "CMake macros and utilities to include hardware acceleration into the ROS 2 build system (ament) and its development flows.";

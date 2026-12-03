@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python crazyflie-interfaces geometry-msgs rclcpp rclpy sensor-msgs std-srvs ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ eigen ];
+  propagatedBuildInputs = [ crazyflie-interfaces eigen geometry-msgs rclcpp rclpy sensor-msgs std-srvs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ crazyflie-interfaces geometry-msgs rclcpp rclpy sensor-msgs std-srvs ];
-  rosExecDepends = [ crazyflie-description crazyflie-interfaces crazyflie-server-cpp geometry-msgs rclcpp rclpy sensor-msgs std-srvs ];
+  passthru.rosExecDepends = [ crazyflie-description crazyflie-interfaces crazyflie-server-cpp geometry-msgs rclcpp rclpy sensor-msgs std-srvs ];
 
   meta = {
     description = "ROS 2 Package for Bitcraze Crazyflie robots";

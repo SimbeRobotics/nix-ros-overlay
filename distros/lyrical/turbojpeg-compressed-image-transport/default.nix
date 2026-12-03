@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake cv-bridge image-transport ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ libjpeg_turbo ];
+  propagatedBuildInputs = [ cv-bridge image-transport libjpeg_turbo ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ cv-bridge image-transport ];
-  rosExecDepends = [ cv-bridge image-transport ];
+  passthru.rosExecDepends = [ cv-bridge image-transport ];
 
   meta = {
     description = "Compressed_image_transport provides a plugin to image_transport for transparently sending images

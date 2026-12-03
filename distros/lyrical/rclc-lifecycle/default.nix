@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros lifecycle-msgs rcl-lifecycle rclc std-msgs ];
+  buildInputs = [ ament-cmake-ros ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common osrf-testing-tools-cpp ];
+  propagatedBuildInputs = [ lifecycle-msgs rcl-lifecycle rclc std-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ lifecycle-msgs rcl-lifecycle rclc std-msgs ];
-  rosExecDepends = [ lifecycle-msgs rcl-lifecycle rclc std-msgs ];
+  passthru.rosExecDepends = [ lifecycle-msgs rcl-lifecycle rclc std-msgs ];
 
   meta = {
     description = "rclc lifecycle convenience methods.";

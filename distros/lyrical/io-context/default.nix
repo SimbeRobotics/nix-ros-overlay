@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto asio-cmake-module rclcpp std-msgs udp-msgs ];
+  buildInputs = [ ament-cmake-auto asio-cmake-module ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ asio ];
+  propagatedBuildInputs = [ asio rclcpp std-msgs udp-msgs ];
   nativeBuildInputs = [ ament-cmake-auto asio-cmake-module ];
-  rosBuildExportDepends = [ rclcpp std-msgs udp-msgs ];
-  rosExecDepends = [ rclcpp std-msgs udp-msgs ];
+  passthru.rosExecDepends = [ rclcpp std-msgs udp-msgs ];
 
   meta = {
     description = "A library to write Synchronous and Asynchronous networking applications";

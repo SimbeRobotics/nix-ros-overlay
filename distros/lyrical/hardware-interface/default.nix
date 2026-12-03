@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-gen-version-h backward-ros control-msgs joint-limits lifecycle-msgs pal-statistics pluginlib rclcpp rclcpp-lifecycle rcpputils rcutils realtime-tools ros2-control-cmake urdf ];
+  buildInputs = [ ament-cmake ament-cmake-gen-version-h ros2-control-cmake ];
   checkInputs = [ ament-cmake-gmock ros2-control-test-assets ];
-  propagatedBuildInputs = [ fmt tinyxml-2 ];
+  propagatedBuildInputs = [ backward-ros control-msgs fmt joint-limits lifecycle-msgs pal-statistics pluginlib rclcpp rclcpp-lifecycle rcpputils rcutils realtime-tools tinyxml-2 urdf ];
   nativeBuildInputs = [ ament-cmake ament-cmake-gen-version-h ];
-  rosBuildExportDepends = [ backward-ros control-msgs joint-limits lifecycle-msgs pal-statistics pluginlib rclcpp rclcpp-lifecycle rcpputils rcutils realtime-tools urdf ];
-  rosExecDepends = [ backward-ros control-msgs joint-limits lifecycle-msgs pal-statistics pluginlib rclcpp rclcpp-lifecycle rcpputils rcutils realtime-tools sdformat-urdf urdf ];
+  passthru.rosExecDepends = [ backward-ros control-msgs joint-limits lifecycle-msgs pal-statistics pluginlib rclcpp rclcpp-lifecycle rcpputils rcutils realtime-tools sdformat-urdf urdf ];
 
   meta = {
     description = "Base classes for hardware abstraction and tooling for them";

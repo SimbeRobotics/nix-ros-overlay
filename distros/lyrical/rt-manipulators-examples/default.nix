@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rclcpp rt-manipulators-cpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rclcpp rt-manipulators-cpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rclcpp rt-manipulators-cpp ];
-  rosExecDepends = [ rclcpp rt-manipulators-cpp ];
+  passthru.rosExecDepends = [ rclcpp rt-manipulators-cpp ];
 
   meta = {
     description = "Examples for RT Manipulators C++ Library";

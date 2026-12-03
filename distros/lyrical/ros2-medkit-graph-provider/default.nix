@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake diagnostic-msgs rclcpp ros2-medkit-cmake ros2-medkit-gateway ];
+  buildInputs = [ ament-cmake ros2-medkit-cmake ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ nlohmann_json ];
+  propagatedBuildInputs = [ diagnostic-msgs nlohmann_json rclcpp ros2-medkit-gateway ];
   nativeBuildInputs = [ ament-cmake ros2-medkit-cmake ];
-  rosBuildExportDepends = [ diagnostic-msgs rclcpp ros2-medkit-gateway ];
-  rosExecDepends = [ diagnostic-msgs rclcpp ros2-medkit-gateway ];
+  passthru.rosExecDepends = [ diagnostic-msgs rclcpp ros2-medkit-gateway ];
 
   meta = {
     description = "Graph provider plugin for ros2_medkit gateway";

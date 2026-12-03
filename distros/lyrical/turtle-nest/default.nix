@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake tinyxml2-vendor ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ python3 python3Packages.black python3Packages.pybind11 qt5.qtbase qt5.qtsvg ];
+  propagatedBuildInputs = [ python3 python3Packages.black python3Packages.pybind11 qt5.qtbase qt5.qtsvg tinyxml2-vendor ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ tinyxml2-vendor ];
-  rosExecDepends = [ tinyxml2-vendor ];
+  passthru.rosExecDepends = [ tinyxml2-vendor ];
 
   meta = {
     description = "ROS 2 Package Creator";

@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto autoware-cmake logging-demo rclcpp ];
+  buildInputs = [ ament-cmake-auto autoware-cmake ];
   checkInputs = [ ament-cmake-ros ament-lint-auto autoware-lint-common ];
+  propagatedBuildInputs = [ logging-demo rclcpp ];
   nativeBuildInputs = [ ament-cmake-auto autoware-cmake ];
-  rosBuildExportDepends = [ logging-demo rclcpp ];
-  rosExecDepends = [ logging-demo rclcpp ];
+  passthru.rosExecDepends = [ logging-demo rclcpp ];
 
   meta = {
     description = "The autoware_utils_logging package";

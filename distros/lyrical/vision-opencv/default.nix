@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ cv-bridge image-geometry ];
+  passthru.rosExecDepends = [ cv-bridge image-geometry ];
 
   meta = {
     description = "Packages for interfacing ROS2 with OpenCV, a library of programming functions for real time computer vision.";

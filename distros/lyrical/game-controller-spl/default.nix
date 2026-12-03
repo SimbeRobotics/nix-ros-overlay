@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   checkInputs = [ ament-copyright ament-flake8 ament-pep257 python3Packages.pytest ];
   propagatedBuildInputs = [ python3Packages.construct ];
-  rosExecDepends = [ game-controller-spl-interfaces rclpy ];
+  passthru.rosExecDepends = [ game-controller-spl-interfaces rclpy ];
 
   meta = {
     description = "GameController-Robot communication in RoboCup SPL";

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_python";
   buildInputs = [ python3Packages.setuptools rosidl-default-generators ];
   nativeBuildInputs = [ python3Packages.setuptools rosidl-default-generators ];
-  rosExecDepends = [ python-qt-binding rclpy rqt-gui rqt-gui-py rqt-py-common rqt-topic sensor-msgs ];
+  passthru.rosExecDepends = [ python-qt-binding rclpy rqt-gui rqt-gui-py rqt-py-common rqt-topic sensor-msgs ];
 
   meta = {
     description = "An rqt-based tool that assists monitoring tasks

@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake kdl-parser rclcpp sensor-msgs std-msgs urdf visualization-msgs ];
-  propagatedBuildInputs = [ eigen fcl ];
+  buildInputs = [ ament-cmake ];
+  propagatedBuildInputs = [ eigen fcl kdl-parser rclcpp sensor-msgs std-msgs urdf visualization-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ kdl-parser rclcpp sensor-msgs std-msgs urdf visualization-msgs ];
-  rosExecDepends = [ kdl-parser rclcpp sensor-msgs std-msgs urdf visualization-msgs ];
+  passthru.rosExecDepends = [ kdl-parser rclcpp sensor-msgs std-msgs urdf visualization-msgs ];
 
   meta = {
     description = "This package implements a self-collision detection system for the follower robot during

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake rqml-core ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-lint-auto qml6-ros2-plugin rcl-interfaces ros-babel-fish-test-msgs ];
-  propagatedBuildInputs = [ qt6.qtdeclarative qt6.qtmultimedia ];
+  propagatedBuildInputs = [ qt6.qtdeclarative qt6.qtmultimedia rqml-core ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ rqml-core ];
-  rosExecDepends = [ control-msgs controller-manager-msgs geometry-msgs moveit-msgs pal-statistics-msgs qml6-ros2-plugin rqml-core sensor-msgs tf2-msgs ];
+  passthru.rosExecDepends = [ control-msgs controller-manager-msgs geometry-msgs moveit-msgs pal-statistics-msgs qml6-ros2-plugin rqml-core sensor-msgs tf2-msgs ];
 
   meta = {
     description = "Default plugins for the QML-based robotics visualization and control tool RQml for ROS 2.";

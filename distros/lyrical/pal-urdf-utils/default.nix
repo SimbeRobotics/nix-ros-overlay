@@ -17,7 +17,7 @@ buildRosPackage {
   buildInputs = [ ament-cmake-auto ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
   nativeBuildInputs = [ ament-cmake-auto ];
-  rosExecDepends = [ realsense2-description xacro ];
+  passthru.rosExecDepends = [ realsense2-description xacro ];
 
   meta = {
     description = "This package contains the color materials of common elements of PAL Robotics' robot.

@@ -16,7 +16,7 @@ buildRosPackage {
   buildType = "ament_cmake";
   buildInputs = [ ament-cmake ];
   nativeBuildInputs = [ ament-cmake ];
-  rosExecDepends = [ leo-description leo-msgs leo-teleop ];
+  passthru.rosExecDepends = [ leo-description leo-msgs leo-teleop ];
 
   meta = {
     description = "Metapackage of software for Leo Rover common to the robot and ROS desktop";

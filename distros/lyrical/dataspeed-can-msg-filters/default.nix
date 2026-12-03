@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake can-msgs rclcpp ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ];
+  propagatedBuildInputs = [ can-msgs rclcpp ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ can-msgs rclcpp ];
-  rosExecDepends = [ can-msgs rclcpp ];
+  passthru.rosExecDepends = [ can-msgs rclcpp ];
 
   meta = {
     description = "Time synchronize multiple CAN messages to get a single callback";

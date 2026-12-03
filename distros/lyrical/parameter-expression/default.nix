@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-auto pkg-config rclcpp std-msgs ];
+  buildInputs = [ ament-cmake ament-cmake-auto pkg-config ];
   checkInputs = [ ament-cmake-clang-format ament-cmake-gmock ament-cmake-gtest ament-lint-auto ament-lint-common ];
-  propagatedBuildInputs = [ muparser ];
+  propagatedBuildInputs = [ muparser rclcpp std-msgs ];
   nativeBuildInputs = [ ament-cmake ament-cmake-auto ];
-  rosBuildExportDepends = [ rclcpp std-msgs ];
-  rosExecDepends = [ rclcpp std-msgs ];
+  passthru.rosExecDepends = [ rclcpp std-msgs ];
 
   meta = {
     description = "Using mathematical expression in ROS 2 parameter";

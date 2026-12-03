@@ -14,10 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ action-msgs ament-cmake builtin-interfaces geometry-msgs rosidl-default-generators ];
+  buildInputs = [ ament-cmake rosidl-default-generators ];
+  propagatedBuildInputs = [ action-msgs builtin-interfaces geometry-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ action-msgs builtin-interfaces geometry-msgs ];
-  rosExecDepends = [ action-msgs builtin-interfaces geometry-msgs rosidl-default-runtime ];
+  passthru.rosExecDepends = [ action-msgs builtin-interfaces geometry-msgs rosidl-default-runtime ];
 
   meta = {
     description = "Interface definitions for tf2_web_republisher";

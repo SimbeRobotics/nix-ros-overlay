@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto autoware-cmake rclcpp visualization-msgs ];
+  buildInputs = [ ament-cmake-auto autoware-cmake ];
   checkInputs = [ ament-lint-auto autoware-lint-common ];
+  propagatedBuildInputs = [ rclcpp visualization-msgs ];
   nativeBuildInputs = [ ament-cmake-auto autoware-cmake ];
-  rosBuildExportDepends = [ rclcpp visualization-msgs ];
-  rosExecDepends = [ rclcpp visualization-msgs ];
+  passthru.rosExecDepends = [ rclcpp visualization-msgs ];
 
   meta = {
     description = "The autoware_utils_visualization package";

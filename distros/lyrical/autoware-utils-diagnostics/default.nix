@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-auto autoware-cmake diagnostic-msgs rclcpp ];
+  buildInputs = [ ament-cmake-auto autoware-cmake ];
   checkInputs = [ ament-cmake-ros ament-lint-auto autoware-lint-common ];
+  propagatedBuildInputs = [ diagnostic-msgs rclcpp ];
   nativeBuildInputs = [ ament-cmake-auto autoware-cmake ];
-  rosBuildExportDepends = [ diagnostic-msgs rclcpp ];
-  rosExecDepends = [ diagnostic-msgs rclcpp ];
+  passthru.rosExecDepends = [ diagnostic-msgs rclcpp ];
 
   meta = {
     description = "The autoware_utils_diagnostics package";

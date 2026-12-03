@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake ament-cmake-python rosidl-buffer shmem-buffer ];
+  buildInputs = [ ament-cmake ament-cmake-python ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common python3Packages.numpy python3Packages.pytest sensor-msgs ];
-  propagatedBuildInputs = [ python3 python3Packages.pybind11 ];
+  propagatedBuildInputs = [ python3 python3Packages.pybind11 rosidl-buffer shmem-buffer ];
   nativeBuildInputs = [ ament-cmake ament-cmake-python ];
-  rosBuildExportDepends = [ rosidl-buffer shmem-buffer ];
-  rosExecDepends = [ rosidl-buffer rosidl-buffer-py rpyutils shmem-buffer ];
+  passthru.rosExecDepends = [ rosidl-buffer rosidl-buffer-py rpyutils shmem-buffer ];
 
   meta = {
     description = "Python zero-copy access to shared-memory rosidl buffers.";

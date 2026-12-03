@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake example-interfaces opencv.cxxdev rclcpp rclcpp-components sensor-msgs std-msgs ];
+  buildInputs = [ ament-cmake opencv.cxxdev ];
   checkInputs = [ ament-cmake-pytest ament-lint-auto ament-lint-common launch launch-ros launch-testing launch-testing-ament-cmake launch-testing-ros rmw-implementation-cmake ];
-  propagatedBuildInputs = [ opencv ];
+  propagatedBuildInputs = [ example-interfaces opencv rclcpp rclcpp-components sensor-msgs std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ example-interfaces rclcpp rclcpp-components sensor-msgs std-msgs ];
-  rosExecDepends = [ example-interfaces rclcpp rclcpp-components sensor-msgs std-msgs ];
+  passthru.rosExecDepends = [ example-interfaces rclcpp rclcpp-components sensor-msgs std-msgs ];
 
   meta = {
     description = "Tools to capture and play back images to and from DDS subscriptions and publications.";

@@ -14,12 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake diagnostic-msgs easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rcl-interfaces rclcpp rclcpp-lifecycle visualization-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ament-lint-auto ament-lint-common easynav-planner easynav-recovery lifecycle-msgs ];
-  propagatedBuildInputs = [ pcl ];
+  propagatedBuildInputs = [ diagnostic-msgs easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pcl pluginlib rcl-interfaces rclcpp rclcpp-lifecycle visualization-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ diagnostic-msgs easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rcl-interfaces rclcpp rclcpp-lifecycle visualization-msgs ];
-  rosExecDepends = [ diagnostic-msgs easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rcl-interfaces rclcpp rclcpp-lifecycle visualization-msgs ];
+  passthru.rosExecDepends = [ diagnostic-msgs easynav-common easynav-core easynav-sensors geometry-msgs nav-msgs pluginlib rcl-interfaces rclcpp rclcpp-lifecycle visualization-msgs ];
 
   meta = {
     description = "Easy Navigation: diagnosis-driven recovery system (safety reflexes, evaluators and mitigations with priority-based arbitration), the plugin interfaces it is composed of and the reference safety reflexes, evaluators and mitigations.";

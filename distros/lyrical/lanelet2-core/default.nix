@@ -14,11 +14,10 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-core mrt-cmake-modules ];
+  buildInputs = [ ament-cmake-core ];
   checkInputs = [ gtest ];
-  propagatedBuildInputs = [ boost eigen ];
+  propagatedBuildInputs = [ boost eigen mrt-cmake-modules ];
   nativeBuildInputs = [ ament-cmake-core mrt-cmake-modules ];
-  rosBuildExportDepends = [ mrt-cmake-modules ];
 
   meta = {
     description = "Lanelet2 core module";

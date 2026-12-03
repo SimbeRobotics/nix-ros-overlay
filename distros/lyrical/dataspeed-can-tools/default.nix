@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake can-msgs dataspeed-can-msgs rclcpp rosbag2-cpp std-msgs ];
+  buildInputs = [ ament-cmake ];
   checkInputs = [ ament-cmake-gtest ];
+  propagatedBuildInputs = [ can-msgs dataspeed-can-msgs rclcpp rosbag2-cpp std-msgs ];
   nativeBuildInputs = [ ament-cmake ];
-  rosBuildExportDepends = [ can-msgs dataspeed-can-msgs rclcpp rosbag2-cpp std-msgs ];
-  rosExecDepends = [ can-msgs dataspeed-can-msgs rclcpp rosbag2-cpp std-msgs ];
+  passthru.rosExecDepends = [ can-msgs dataspeed-can-msgs rclcpp rosbag2-cpp std-msgs ];
 
   meta = {
     description = "CAN bus introspection";

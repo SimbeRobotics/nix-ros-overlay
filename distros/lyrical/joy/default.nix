@@ -14,11 +14,11 @@ buildRosPackage {
   };
 
   buildType = "ament_cmake";
-  buildInputs = [ ament-cmake-ros rclcpp rclcpp-components sdl2-vendor sensor-msgs ];
+  buildInputs = [ ament-cmake-ros ];
   checkInputs = [ ament-lint-auto ament-lint-common ];
+  propagatedBuildInputs = [ rclcpp rclcpp-components sdl2-vendor sensor-msgs ];
   nativeBuildInputs = [ ament-cmake-ros ];
-  rosBuildExportDepends = [ rclcpp rclcpp-components sdl2-vendor sensor-msgs ];
-  rosExecDepends = [ rclcpp rclcpp-components sdl2-vendor sensor-msgs ];
+  passthru.rosExecDepends = [ rclcpp rclcpp-components sdl2-vendor sensor-msgs ];
 
   meta = {
     description = "The joy package contains joy_node, a node that interfaces a generic joystick to ROS
