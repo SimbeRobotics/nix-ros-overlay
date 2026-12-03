@@ -14,13 +14,10 @@
 , postFixup ? ""
 , passthru ? { }
 , separateDebugInfo ? true
-# ROS dependencies are not propagated. Instead, each package records which ROS
-# packages it exports to dependents (<build_export_depend> and friends) and
-# which it needs at runtime (<exec_depend>). Following colcon, a package is
-# built against its direct dependencies plus their recursive runtime closure,
-# and buildEnv follows the same lists to assemble environments.
-, rosBuildExportDepends ? [ ]
-, rosExecDepends ? [ ]
+# ROS exec_depends are not propagated; superflore records them in
+# passthru.rosExecDepends instead. Following colcon, a package is built against
+# its direct dependencies plus their recursive runtime closure, and buildEnv
+# follows the same lists to assemble environments.
 , propagatedBuildInputs ? [ ]
 , buildInputs ? [ ]
 , ...
@@ -28,8 +25,9 @@
 
 let
   isRos = d: d != null && (d.rosPackage or false);
-  runDepends = d: lib.filter isRos ((d.rosBuildExportDepends or [ ])
-    ++ (d.rosExecDepends or [ ]) ++ (d.propagatedBuildInputs or [ ]));
+  rosExecDepends = passthru.rosExecDepends or [ ];
+  runDepends = d: lib.filter isRos
+    ((d.rosExecDepends or [ ]) ++ (d.propagatedBuildInputs or [ ]));
   # Keyed by name rather than outPath, since exec_depends may form cycles.
   rosBuildClosure = lib.filter (d: (d.pname or null) != (args.pname or null))
     (map (i: i.drv) (builtins.genericClosure {
@@ -40,7 +38,7 @@ let
 in
 
 (if buildType == "ament_python" then python3Packages.buildPythonPackage
-else stdenv.mkDerivation) (finalAttrs: (removeAttrs args [ "rosBuildExportDepends" "rosExecDepends" ]) // {
+else stdenv.mkDerivation) (finalAttrs: args // {
   inherit doCheck dontWrapQtApps separateDebugInfo;
 
   buildInputs = buildInputs ++ rosBuildClosure;
@@ -51,7 +49,7 @@ else stdenv.mkDerivation) (finalAttrs: (removeAttrs args [ "rosBuildExportDepend
 
   passthru = passthru // {
     rosPackage = true;
-    inherit rosDistro rosVersion rosBuildExportDepends rosExecDepends;
+    inherit rosDistro rosVersion rosExecDepends;
     # A workspace of this package and its runtime closure. Its setup-sh
     # attribute renders a script to source, for use without nix develop.
     ws = buildEnv { paths = [ finalAttrs.finalPackage ]; };
@@ -61,7 +59,7 @@ else stdenv.mkDerivation) (finalAttrs: (removeAttrs args [ "rosBuildExportDepend
 
   # Python programs are wrapped with a PYTHONPATH built from propagated inputs,
   # so Python packages still need their runtime ROS dependencies propagated.
-  propagatedBuildInputs = propagatedBuildInputs ++ rosBuildExportDepends ++ rosExecDepends;
+  propagatedBuildInputs = propagatedBuildInputs ++ rosExecDepends;
 
   # Modeled after colcon.
   # As of 0.12.1, colcon uses the legacy distutils install.py script, so we do
