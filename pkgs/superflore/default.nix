@@ -1,23 +1,27 @@
 { lib, buildPythonPackage, fetchFromGitHub, xmltodict, termcolor, setuptools
+, setuptools-scm
 , rosinstall-generator, rosdistro, rosdep, gitpython, requests, docker, pyyaml
 , pygithub, catkin-pkg, rospkg
 }:
 
 buildPythonPackage rec {
   pname = "superflore";
-  version = "0.3.3-unstable-2026-05-05";
+  version = "0.3.3-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "SimbeRobotics";
     repo = "superflore";
     # ref = "refs/heads/simbe-devel";
-    rev = "01869ea61e06555f190c855f16764e87346cca75";
-    hash = "sha256-FledhJdYxplq6lJSL+5TsXa+qzmQdV6qxeu8f/ueEYU=";
-    # date = "2026-12-02T17:26:19-05:00";
+    rev = "a35e28e54f4c80ef34ad23a44170ecb2c9732410";
+    hash = "sha256-MNoaln4clJKKEk1igX0txC1wLdjCduw5wMubt7WEeb4=";
+    # date = "2026-12-02T20:18:56-05:00";
   };
 
   pyproject = true;
-  build-system = [ setuptools ];
+  build-system = [ setuptools setuptools-scm ];
+
+  # The GitHub tarball has no tags for setuptools-scm to read.
+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.3.3";
 
   propagatedBuildInputs = [
     xmltodict
