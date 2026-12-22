@@ -18,6 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-cmake-google-benchmark ament-cmake-gtest ament-cmake-pytest ament-lint-auto ament-lint-common ];
   propagatedBuildInputs = [ asio console-bridge mavlink ];
   nativeBuildInputs = [ ament-cmake ];
+  passthru.rosExecDepends = [ mavlink ];
 
   meta = {
     description = "MAVLink communication library.

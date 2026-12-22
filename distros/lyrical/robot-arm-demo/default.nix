@@ -18,6 +18,7 @@ buildRosPackage {
   checkInputs = [ ament-lint-auto ament-lint-common ];
   propagatedBuildInputs = [ SDL2 cudaPackages.cudatoolkit glew libGL libGLU libtorch-vendor libx11 rclcpp rclcpp-components tensor-msgs torch-conversions ];
   nativeBuildInputs = [ ament-cmake ];
+  passthru.rosExecDepends = [ libtorch-vendor rclcpp rclcpp-components tensor-msgs torch-conversions ];
 
   meta = {
     description = "GPU-rendered frames published as tensor_msgs/ExperimentalTensor and
